@@ -51,9 +51,13 @@
 - 圖表中的示意資料要在圖卡上註明「為示意」。
 - 版面：四邊留白；最上方小字寫領域（資料庫原理），下一行大字寫主題，接著副標，再分三塊說明三個重點，最下方是出處。
 - 排版共用 `style/layout.css`；內容寫在 `html/_src/NNN-主題.body.html`。
-- 執行 `python scripts/build_html.py html/_src/NNN-主題.body.html html` 產出三種尺寸，CSS 會內嵌進每個檔案。
+- 主題封面與手機海報各有自己的原稿：`html/_src/NNN-主題-封面.body.html`、`html/_src/NNN-主題-海報.body.html`。
+- 產出 5 個 HTML（CSS 會內嵌進每個檔案）：
+  - `python scripts/build_html.py html/_src/NNN-主題.body.html html`（三種尺寸學習圖卡）
+  - `python scripts/build_html.py html/_src/NNN-主題-封面.body.html html 16x9`
+  - `python scripts/build_html.py html/_src/NNN-主題-海報.body.html html 9x16`
 - 字型：標題用粉圓（Huninn），內文用芫荽（Iansui），由 Google Fonts 載入。
-- 產出後要檢查三種尺寸都沒有文字超出畫布或互相重疊。
+- 產出後要檢查 5 個檔案都沒有文字超出畫布或互相重疊。
 - 三種尺寸的畫布大小（已確認）：
 
 | 尺寸 | HTML 畫布 | PNG 輸出 |
@@ -64,10 +68,13 @@
 
 ## 5. PNG 規則（階段 ③）
 
-- 風格規則、布丁的畫法、插圖元件全部以 `pudding-db-cards` skill 為準（專案根目錄有 `pudding-db-cards.skill`；若 skill 未安裝，就解壓縮後閱讀其中的 SKILL.md）。
+- 風格規則、布丁的畫法、插圖元件全部以 `pudding-db-cards` skill 為準。若 skill 未安裝，直接閱讀 `skill/pudding-db-cards/SKILL.md`。
 - 一律使用 `style/cat.js` 的 `catSVG()` 畫布丁，不可重畫或改造型。
-- 插圖擺放寫在 `html/_src/NNN-主題.illus.js`，主題主色寫在同一個檔案的 `TOPIC`。
-- 執行 `python scripts/build_png.py NNN-主題 a4 16x9 9x16` 產出 PNG。
+- 插圖擺放寫在 `html/_src/` 內與原稿同名的 `.illus.js`（學習圖卡、封面、海報各一個），主題主色寫在檔案裡的 `TOPIC`。
+- 產出 5 張 PNG：
+  - `python scripts/build_png.py NNN-主題 a4 16x9 9x16`
+  - `python scripts/build_png.py NNN-主題-封面 16x9`
+  - `python scripts/build_png.py NNN-主題-海報 9x16`
 - 參考範例：`html/_src/001-主鍵與外鍵.*` 與 `png/001-主鍵與外鍵-*.png`。
 
 ## 6. 命名規則
@@ -81,3 +88,10 @@
 已定案，完整內容見 `pudding-db-cards` skill 的 SKILL.md。重點：米色牛皮紙背景、內容放白紙卡片、扁平無描邊插畫、色塊加細顆粒（白色乾淨）、主角三花貓布丁、每個主題換一個主色、標題粉圓、內文芫荽。
 
 **布丁的姿勢要有事做**：每隻布丁都要和畫面裡的元素互動，例如對讀者打招呼、拿主題道具、指向圖表。側面只朝右，要放在目標物左邊並舉手指向它（`{point: true}`）；背面代表面向前方，前面一定要有目標物並用手碰到它（`{draw: true}` 或 `drawingScene()`）。不要只是站著擺在空位上。詳見 skill 的「3-1. 姿勢要有事做」。
+
+## 8. 完成一個主題之後
+
+1. 確認 `notes/`、`html/`、`html/_src/`、`png/` 都有這個主題的完整檔案（5 個 HTML、5 張 PNG、3 組原稿與插圖檔）。
+2. 執行 `python scripts/build_gallery.py` 更新作品集網頁 `index.html` 與縮圖。
+3. 提醒使用者用 GitHub Desktop 提交並推送（Commit、Push）。
+4. 若修改了 `style/` 或 skill，`style/`、`skill/pudding-db-cards/assets/` 與 `pudding-db-cards.skill` 三處要一起更新。
