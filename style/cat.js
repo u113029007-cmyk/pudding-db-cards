@@ -7,6 +7,8 @@ const CAT = {
 };
 
 function catSVG(pose = 'stand', opts = {}) {
+  if (pose === 'side') return catSide() + (opts.prop || '');
+  if (pose === 'back') return catBack() + (opts.prop || '');
   const c = CAT, id = pose + (opts.uid || '');
   const prop = opts.prop || '';
   // 白色部位（身體、腳、手臂）用 goo 濾鏡融合成一個圓滑輪廓
@@ -82,6 +84,99 @@ function catSVG(pose = 'stand', opts = {}) {
   </g>`;
 }
 
+// ===== 側面與背面（三視圖） =====
+// 側面：面朝右，看到左側身體（黑棕斑）；背面：橘斑在畫面右、黑棕斑在左下
+function catSide() {
+  const c = CAT, id = 'side';
+  const tail = `M70 206 C 22 206, 14 160, 31 139 C 38 131, 48 137, 42 146 C 29 166, 36 190, 72 193 Z`;
+  return `
+  <g>
+    <defs>
+      <filter id="goo-${id}"><feGaussianBlur stdDeviation="5"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10"/></filter>
+      <clipPath id="tail-${id}"><path d="${tail}"/></clipPath>
+      <clipPath id="body-${id}"><ellipse cx="100" cy="180" rx="44" ry="48"/></clipPath>
+      <clipPath id="head-${id}"><ellipse cx="104" cy="90" rx="54" ry="48"/><ellipse cx="150" cy="106" rx="18" ry="14"/></clipPath>
+    </defs>
+    <path d="${tail}" fill="${c.orange}"/>
+    <g clip-path="url(#tail-${id})" fill="${c.black}">
+      <rect x="10" y="150" width="40" height="9" transform="rotate(20 30 155)"/>
+      <rect x="10" y="172" width="40" height="9" transform="rotate(5 30 176)"/>
+      <rect x="20" y="188" width="40" height="9" transform="rotate(-20 40 192)"/>
+    </g>
+    <!-- 遠側的腳（稍暗，表現前後） -->
+    <rect x="98" y="204" width="22" height="40" rx="11" fill="#ECE8E2"/>
+    <ellipse cx="116" cy="244" rx="14" ry="7.5" fill="#ECE8E2"/>
+    <g filter="url(#goo-${id})" fill="${c.white}">
+      <ellipse cx="100" cy="180" rx="44" ry="48"/>
+      <rect x="76" y="204" width="24" height="42" rx="12"/>
+      <ellipse cx="94" cy="245" rx="16" ry="8"/>
+      <ellipse cx="124" cy="168" rx="12" ry="25" transform="rotate(-18 124 168)"/>
+    </g>
+    <g clip-path="url(#body-${id})">
+      <ellipse cx="80" cy="176" rx="28" ry="26" fill="${c.black}"/>
+    </g>
+    <!-- 遠側耳朵 -->
+    <path d="M110 52 L 124 16 Q 128 10, 133 16 L 146 58 Z" fill="${c.blackLight}"/>
+    <!-- 頭與口鼻 -->
+    <ellipse cx="104" cy="90" rx="54" ry="48" fill="${c.white}"/>
+    <ellipse cx="150" cy="106" rx="18" ry="14" fill="${c.white}"/>
+    <!-- 黑棕色：頭頂、後腦到眼睛，前額留一道白色鼻樑紋 -->
+    <g clip-path="url(#head-${id})">
+      <path d="M40 30 L 150 30 L 150 66 C 146 76, 144 86, 146 94 C 140 104, 126 106, 114 102 C 100 100, 80 110, 52 114 L 40 114 Z" fill="${c.black}"/>
+    </g>
+    <!-- 近側耳朵 -->
+    <path d="M66 66 L 76 18 Q 80 11, 86 17 L 116 50 Z" fill="${c.black}"/>
+    <path d="M76 54 L 80 30 L 98 48 Z" fill="${c.pink}" opacity=".75"/>
+    <!-- 眼睛 -->
+    <ellipse cx="130" cy="90" rx="7" ry="8.5" fill="${c.eye}"/>
+    <ellipse cx="132" cy="91" rx="4.6" ry="6" fill="${c.pupil}"/>
+    <circle cx="133.5" cy="88" r="1.8" fill="#fff"/>
+    <!-- 鼻子、嘴、腮紅 -->
+    <path d="M163 99 Q 169 99, 168 104 Q 164 106, 162 102 Z" fill="${c.pink}"/>
+    <path d="M164 106 Q 163 113, 156 114" stroke="${c.navy}" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <ellipse cx="136" cy="114" rx="9" ry="5" fill="${c.blush}" opacity=".9"/>
+  </g>`;
+}
+
+function catBack() {
+  const c = CAT, id = 'back';
+    return `
+  <g>
+    <defs>
+      <filter id="goo-${id}"><feGaussianBlur stdDeviation="5"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10"/></filter>
+      <clipPath id="body-${id}"><ellipse cx="100" cy="178" rx="50" ry="50"/></clipPath>
+      <clipPath id="head-${id}"><ellipse cx="100" cy="88" rx="62" ry="50"/></clipPath>
+    </defs>
+    <g filter="url(#goo-${id})" fill="${c.white}">
+      <ellipse cx="100" cy="178" rx="50" ry="50"/>
+      <rect x="72" y="200" width="24" height="44" rx="12"/>
+      <rect x="104" y="200" width="24" height="44" rx="12"/>
+      <ellipse cx="84" cy="244" rx="15" ry="8"/>
+      <ellipse cx="116" cy="244" rx="15" ry="8"/>
+      <ellipse cx="54" cy="166" rx="14" ry="25" transform="rotate(20 54 166)"/>
+      <ellipse cx="146" cy="166" rx="14" ry="25" transform="rotate(-20 146 166)"/>
+    </g>
+    <!-- 背面：橘斑在畫面右、黑棕斑在左下 -->
+    <g clip-path="url(#body-${id})">
+      <ellipse cx="138" cy="168" rx="34" ry="40" fill="${c.orange}"/>
+      <path d="M154 150 C 146 165, 146 182, 152 198" stroke="${c.orangeLight}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
+      <ellipse cx="58" cy="202" rx="22" ry="20" fill="${c.black}"/>
+    </g>
+    <!-- 尾巴：從臀部往右上翹起，伸出身體外 -->
+    <path d="M102 220 C 110 192, 150 200, 168 164 C 178 144, 176 128, 166 118" stroke="${c.orange}" stroke-width="17" fill="none" stroke-linecap="round"/>
+    <path d="M102 220 C 110 192, 150 200, 168 164 C 178 144, 176 128, 166 118" stroke="${c.black}" stroke-width="17" fill="none" stroke-dasharray="7 17" stroke-dashoffset="-14"/>
+    <!-- 耳朵背面：全黑棕，看不到粉紅內耳 -->
+    <path d="M44 74 L 50 20 Q 54 13, 61 20 L 94 52 Z" fill="${c.black}"/>
+    <path d="M156 74 L 150 20 Q 146 13, 139 20 L 106 52 Z" fill="${c.black}"/>
+    <ellipse cx="100" cy="88" rx="62" ry="50" fill="${c.white}"/>
+    <!-- 後腦：上半黑棕，下緣微微起伏 -->
+    <g clip-path="url(#head-${id})">
+      <path d="M30 104 C 56 112, 80 100, 100 106 C 120 100, 144 112, 170 104 L 170 30 L 30 30 Z" fill="${c.black}"/>
+    </g>
+  </g>`;
+}
+
+
 // 道具：鑰匙（主鍵的比喻）
 function keyProp(x, y, color = '#E5B93C', s = 1) {
   return `<g transform="translate(${x} ${y}) scale(${s})">
@@ -95,7 +190,7 @@ function keyProp(x, y, color = '#E5B93C', s = 1) {
 
 // 紙紋與顆粒濾鏡（放在每個 svg 的 defs 裡）
 const GRAIN_DEFS = `
-  <filter id="grain" x="0" y="0" width="100%" height="100%">
+  <filter id="grain" x="-10%" y="-10%" width="120%" height="120%">
     <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="n"/>
     <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.25  0 0 0 0 0.18  0 0 0 0 0.10  0 0 0 2.2 -1.25" result="specks"/>
     <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1 -1 -1 0 2.9" result="c0"/>
