@@ -304,3 +304,53 @@ function pencil(body = '#E9B44C') {
     <path d="M22 8 L 4 16 L 22 24 Z" fill="#E8CFA0"/>
     <path d="M9.5 13.5 L 4 16 L 9.5 18.5 Z" fill="#1F2A44"/>`);
 }
+
+// ===== 005 ERD 要怎麼畫 =====
+// 道具：布丁手拿的大鉛筆（主色筆桿），給 puddingOpts('hold', {prop}) 用
+function pencilProp(x, y, color = '#5E8C4A', soft = '#D6E4CC', s = 1) {
+  return `<g transform="translate(${x} ${y}) rotate(-24) scale(${s})">
+    <rect x="-46" y="-8" width="80" height="16" fill="${color}"/>
+    <path d="M-40 -2.5 L 28 -2.5" stroke="${soft}" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="-30" cy="3.5" r="1.6" fill="${soft}"/><circle cx="18" cy="3.5" r="1.6" fill="${soft}"/>
+    <rect x="34" y="-8" width="9" height="16" fill="#BFA77C"/>
+    <rect x="43" y="-8" width="10" height="16" rx="4" fill="#E9978A"/>
+    <path d="M-46 -8 L -64 0 L -46 8 Z" fill="#E8CFA0"/>
+    <path d="M-58.5 -2.5 L -64 0 L -58.5 2.5 Z" fill="#1F2A44"/></g>`;
+}
+
+// 情境小物：一張畫了 ERD 草圖的紙（矩形、菱形、矩形，上方一個橢圓），只有形狀不寫字
+function erdSketch(color = '#5E8C4A', soft = '#D6E4CC') {
+  return svgWrap('0 0 190 124', `
+    <g transform="rotate(-4 95 62)">
+      <rect x="10" y="12" width="170" height="102" rx="8" fill="${soft}"/>
+      <rect x="10" y="12" width="170" height="14" rx="7" fill="${color}" opacity=".35"/>
+      <ellipse cx="44" cy="46" rx="20" ry="10" fill="#FFFDF8"/>
+      <rect x="42.5" y="56" width="3" height="12" fill="${color}"/>
+      <rect x="22" y="68" width="44" height="26" rx="3" fill="${color}"/>
+      <rect x="66" y="79.5" width="16" height="3" fill="${color}"/>
+      <path d="M100 63 L 118 81 L 100 99 L 82 81 Z" fill="#FFFDF8"/>
+      <rect x="118" y="77" width="12" height="3" fill="${color}"/>
+      <rect x="118" y="83" width="12" height="3" fill="${color}"/>
+      <rect x="130" y="68" width="40" height="26" rx="3" fill="${color}"/>
+      <circle cx="166" cy="40" r="3" fill="${color}"/><circle cx="150" cy="48" r="2" fill="#FFFDF8"/>
+    </g>`);
+}
+
+// 情境圖：背面的布丁站在小白板前，舉手拿鉛筆畫 ERD（左單線、菱形、右雙線），只有形狀不寫字
+// 板子、淡色圓形、布丁、鉛筆放在同一個 SVG，筆尖才會準確落在板子的連線上
+function drawingScene(color = '#5E8C4A', soft = '#D6E4CC', uid = 'ds') {
+  const board = `
+    <rect x="22" y="14" width="236" height="120" rx="8" fill="#EFE4CF"/>
+    <rect x="22" y="14" width="236" height="12" rx="6" fill="#D9C9A6"/>
+    <rect x="34" y="38" width="46" height="26" rx="3" fill="${color}"/>
+    <rect x="80" y="49.5" width="24" height="3" fill="${color}"/>
+    <path d="M120 35 L 136 51 L 120 67 L 104 51 Z" fill="#FFFDF8"/>
+    <rect x="136" y="46" width="34" height="3" fill="${color}"/>
+    <rect x="136" y="54" width="34" height="3" fill="${color}"/>
+    <rect x="170" y="38" width="46" height="26" rx="3" fill="${color}"/>
+    <circle cx="240" cy="40" r="3" fill="${color}"/><circle cx="232" cy="110" r="2.5" fill="${soft}"/>
+    <rect x="70" y="134" width="8" height="40" fill="#D9C9A6"/><rect x="204" y="134" width="8" height="40" fill="#D9C9A6"/>`;
+  const cat = `<g transform="translate(90 40) scale(.95)">${catSVG('back', { draw: true, uid })}</g>`;
+  const pen = `<g transform="rotate(88 112 92)">${pencilProp(112, 92, color, soft, .8)}</g>`;
+  return svgWrap('0 0 300 300', `${board}<circle cx="185" cy="185" r="96" fill="${soft}"/>${cat}${pen}`);
+}

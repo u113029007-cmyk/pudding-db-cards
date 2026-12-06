@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>ERD要怎麼畫-封面（16x9）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&display=swap">
+<style>
+/* ===== 單張圖卡專案：第 ② 階段共用排版（純內容與排版，無美化） ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: #ddd; }
+body { display: flex; justify-content: center; padding: 24px 0; }
+
+:root {
+  --ink: #1F2A44;      /* 文字 */
+  --muted: #5B6478;    /* 次要文字 */
+  --line: #C9CDD6;     /* 線條 */
+  --accent: #2F6FB5;   /* 圖表標示色（主鍵／外鍵） */
+  --ok: #2E7D4F;
+  --bad: #B23A3A;
+  --title-font: 'Huninn', 'Noto Sans TC', sans-serif;
+  --body-font: 'Iansui', 'Noto Sans TC', sans-serif;
+}
+
+/* 畫布：三種尺寸，四邊留白 */
+.card { background: #fff; color: var(--ink); display: flex; flex-direction: column; overflow: hidden; }
+.size-a4   .card { width: 794px;  height: 1123px; padding: 60px 64px 48px; font-size: 15px; }
+.size-16x9 .card { width: 1920px; height: 1080px; padding: 80px 110px 64px; font-size: 24px; }
+.size-9x16 .card { width: 1080px; height: 1920px; padding: 96px 90px 80px; font-size: 24px; }
+
+/* 標頭：上方小字領域、下一行大字主題 */
+.domain { font-family: var(--title-font); font-size: 1.15em; color: var(--muted); letter-spacing: .08em; }
+.title  { font-family: var(--title-font); font-size: 3.2em; line-height: 1.15; margin-top: .15em; }
+.subtitle { font-family: var(--body-font); font-size: 1.15em; color: var(--muted); margin-top: .4em; }
+
+/* 三個重點 */
+.points { flex: 1; display: flex; gap: 1.6em; margin-top: 1.8em; min-height: 0; }
+.size-a4 .points, .size-9x16 .points { flex-direction: column; }
+.point { flex: 1; display: flex; gap: 1.2em; border-top: 2px solid var(--line); padding-top: 1em; min-height: 0; }
+.size-16x9 .point { flex-direction: column; }
+.size-9x16 .point { flex-direction: column; gap: .8em; }
+.point .text { flex: 1.1; }
+.point .fig  { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.size-16x9 .point .fig { justify-content: flex-start; }
+.num { font-family: var(--title-font); color: var(--accent); font-size: 1em; }
+.point h2 { font-family: var(--title-font); font-size: 1.55em; margin: .1em 0 .4em; font-weight: 400; }
+.point p  { font-family: var(--body-font); font-size: 1.05em; line-height: 1.7; }
+.ref { font-size: .7em; vertical-align: super; color: var(--muted); }
+
+/* 說明用圖表：迷你資料表 */
+.mini { border-collapse: collapse; font-family: var(--body-font); font-size: .85em; background: #fff; }
+.mini caption { font-family: var(--title-font); text-align: left; padding-bottom: .25em; font-size: .95em; }
+.mini th, .mini td { border: 1px solid var(--line); padding: .25em .6em; text-align: center; }
+.mini th { background: #F2F3F6; font-weight: 400; }
+.mini .pk { background: #E3EDF8; color: var(--accent); font-weight: 700; }
+.mini .fk { background: #E3EDF8; color: var(--accent); font-weight: 700; }
+.tag { display: inline-block; font-family: var(--title-font); font-size: .72em; color: #fff; background: var(--accent); border-radius: .3em; padding: 0 .35em; margin-left: .25em; }
+.figrow { display: flex; align-items: center; gap: .6em; }
+.arrow { font-family: var(--title-font); color: var(--accent); font-size: .85em; text-align: center; line-height: 1.2; }
+.arrow b { font-size: 1.6em; display: block; }
+.note { font-family: var(--body-font); font-size: .72em; color: var(--muted); margin-top: .4em; text-align: center; }
+
+/* 參照完整性：新增被拒、刪除選項 */
+.insert { font-family: var(--body-font); font-size: .85em; border: 1.5px dashed var(--bad); color: var(--bad); padding: .3em .7em; border-radius: .4em; }
+.insert b { font-family: var(--title-font); font-weight: 400; }
+.chips { display: flex; gap: .4em; margin-top: .6em; flex-wrap: wrap; justify-content: center; }
+.chip { font-family: var(--body-font); font-size: .78em; border: 1px solid var(--line); border-radius: .4em; padding: .2em .5em; text-align: center; line-height: 1.3; }
+.chip code { font-family: Consolas, monospace; color: var(--accent); display: block; font-size: .95em; }
+
+/* 出處 */
+.sources { font-family: var(--body-font); font-size: .68em; color: var(--muted); line-height: 1.5; border-top: 1px solid var(--line); padding-top: .7em; margin-top: 1.2em; }
+.sources i { font-style: italic; }
+.size-16x9 .sources { font-size: .6em; }
+
+/* 修正：9:16 不壓縮重點區塊，改為依內容高度排列 */
+.size-9x16 .points { justify-content: space-between; gap: 1em; }
+.size-9x16 .point { flex: none; }
+.arrow { white-space: nowrap; }
+
+/* ===== 其他用途：系列封面（16:9）與手機海報（9:16） ===== */
+.cover, .poster { justify-content: center; }
+.cover .kicker, .poster .kicker { font-family: var(--title-font); font-size: 1.1em; color: var(--muted); letter-spacing: .1em; }
+.cover .big { font-family: var(--title-font); font-size: 5.2em; line-height: 1.1; margin: .15em 0 .2em; }
+.cover .lead { font-family: var(--body-font); font-size: 1.35em; color: var(--muted); max-width: 26em; line-height: 1.6; }
+.cover .badge { display: inline-block; margin-top: 1.6em; font-family: var(--title-font); font-size: 1.05em; padding: .5em 1.1em; border-radius: .6em; background: #fff; }
+.cover .foot, .poster .foot { margin-top: auto; font-family: var(--body-font); font-size: .7em; color: var(--muted); }
+
+.poster { justify-content: flex-start; }
+.poster .slogan { font-family: var(--title-font); font-size: 3.4em; line-height: 1.25; margin-top: .4em; }
+.poster .stage { flex: 1; }
+.poster .explain { background: #fff; border-radius: .8em; padding: 1em 1.2em; font-family: var(--body-font); font-size: 1.05em; line-height: 1.7; }
+.poster .explain b { font-family: var(--title-font); font-weight: 400; }
+
+/* ===== 004 專用（.t004）：ERD 小圖、綱要圖、資料庫狀態 ===== */
+.t004 .erd { display: flex; align-items: center; font-family: var(--title-font); font-size: .82em; }
+.t004 .erd .ent { background: #E3EDF8; color: var(--ink); padding: .45em .7em; text-align: center; line-height: 1.2; white-space: nowrap; }
+.t004 .erd .ent small { display: block; font-family: var(--body-font); font-size: .75em; color: var(--muted); }
+.t004 .erd .ln { width: 1.1em; height: 2px; background: var(--ink); flex: none; }
+.t004 .erd .rel { width: 6.6em; height: 3.4em; flex: none; display: flex; align-items: center; justify-content: center; background: #F2F3F6; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.t004 .erd .rel span { font-size: .85em; }
+.t004 .sdg { display: grid; grid-template-columns: auto repeat(5, auto); align-items: center; column-gap: .25em; row-gap: .15em; font-family: var(--body-font); font-size: .8em; }
+.t004 .sdg .rn { font-family: var(--title-font); padding-right: .3em; text-align: right; }
+.t004 .sdg .rn.r2 { grid-column: 1 / span 3; grid-row: 3; }
+.t004 .sdg .at { border: 1px solid var(--line); background: #fff; padding: .2em .45em; text-align: center; white-space: nowrap; }
+.t004 .sdg .at.more { border-style: dashed; color: var(--muted); }
+.t004 .sdg .pkc { text-decoration: underline; text-underline-offset: .2em; }
+.t004 .sdg .fkc { background: #E3EDF8; color: var(--accent); }
+.t004 .sdg .r2c3 { grid-column: 4; grid-row: 3; }
+.t004 .sdg .r2c3 + .at { grid-column: 5; grid-row: 3; }
+.t004 .sdg .r2c3 + .at + .at { grid-column: 6; grid-row: 3; }
+.t004 .sdg .down { grid-column: 4; grid-row: 2; text-align: center; color: var(--accent); line-height: 1; }
+.t004 .sdg .down b { font-size: 1.3em; }
+.t004 .mini .newrow td { background: #EAF4EE; color: var(--ok); }
+.t004 .dbset { font-family: var(--title-font); font-size: .78em; margin-top: .5em; text-align: center; }
+.t004 .ref { white-space: nowrap; }
+
+/* ===== 005 專用（.t005）：Chen 表示法小圖 ===== */
+.t005 .erd { width: 100%; max-width: 440px; height: auto; overflow: visible; }
+.t005 .erd .ent { fill: #E3EDF8; }
+.t005 .erd .att { fill: #fff; stroke: var(--ink); stroke-width: 1.5; }
+.t005 .erd .att.hot { fill: #FBE9E4; stroke: var(--bad); }
+.t005 .erd .rel { fill: #F2F3F6; stroke: var(--ink); stroke-width: 1.5; }
+.t005 .erd .ln { stroke: var(--ink); stroke-width: 2; }
+.t005 .erd .key { stroke: var(--ink); stroke-width: 1.5; }
+.t005 .erd .t { font-family: var(--title-font); font-size: 17px; fill: var(--ink); text-anchor: middle; }
+.t005 .erd .t.s { font-family: var(--body-font); font-size: 15px; }
+.t005 .erd .t.hot { fill: var(--bad); }
+.t005 .erd .lab { font-family: var(--title-font); font-size: 14px; fill: var(--muted); }
+.t005 .erd .arr { font-size: 24px; fill: var(--muted); text-anchor: middle; }
+.t005 .erd .card-n { font-family: var(--title-font); font-size: 19px; fill: var(--accent); text-anchor: middle; }
+.t005 .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: .3em .9em; margin-top: .5em; font-family: var(--body-font); font-size: .72em; color: var(--muted); }
+.t005 .legend.col { flex-direction: column; align-items: flex-start; gap: .2em; }
+.t005 .legend i { display: inline-block; width: 1.2em; height: .75em; margin-right: .3em; vertical-align: -.05em; }
+.t005 .legend .k-rect { background: #E3EDF8; }
+.t005 .legend .k-oval { border: 1.5px solid var(--ink); border-radius: 50%; }
+.t005 .legend .k-dia { background: #F2F3F6; border: 1.5px solid var(--ink); transform: rotate(45deg) scale(.7); width: .9em; height: .9em; }
+.t005 .legend u { text-underline-offset: .2em; color: var(--ink); }
+.t005 .legend b { font-weight: 400; font-family: var(--title-font); }
+.t005 .legend .hot { color: var(--bad); }
+.t005 .legend .acc { color: var(--accent); }
+.t005 .ref { white-space: nowrap; }
+
+</style></head>
+<body class="size-16x9">
+<div class="card cover">
+  <div class="kicker">資料庫原理．教學圖卡系列</div>
+  <h1 class="big">ERD<br>要怎麼畫</h1>
+  <div class="lead">先畫實體，再把「指向別人的屬性」改成關係，<br>最後標上最多幾個、最少要不要有</div>
+  <div><span class="badge">第 <b>005</b> 張</span></div>
+</div>
+
+</body></html>

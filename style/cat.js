@@ -7,8 +7,8 @@ const CAT = {
 };
 
 function catSVG(pose = 'stand', opts = {}) {
-  if (pose === 'side') return catSide() + (opts.prop || '');
-  if (pose === 'back') return catBack() + (opts.prop || '');
+  if (pose === 'side') return catSide(opts) + (opts.prop || '');
+  if (pose === 'back') return catBack(opts) + (opts.prop || '');
   const c = CAT, id = pose + (opts.uid || '');
   const prop = opts.prop || '';
   // 白色部位（身體、腳、手臂）用 goo 濾鏡融合成一個圓滑輪廓
@@ -86,8 +86,12 @@ function catSVG(pose = 'stand', opts = {}) {
 
 // ===== 側面與背面（三視圖） =====
 // 側面：面朝右，看到左側身體（黑棕斑）；背面：橘斑在畫面右、黑棕斑在左下
-function catSide() {
-  const c = CAT, id = 'side';
+function catSide(opts = {}) {
+  const c = CAT, id = 'side' + (opts.uid || '');
+  // opts.point：近側手臂往前上方舉起，指向右邊（面朝的方向）
+  const arm = opts.point
+    ? `<ellipse cx="146" cy="146" rx="12" ry="30" transform="rotate(58 146 146)"/><circle cx="171" cy="131" r="11"/>`
+    : `<ellipse cx="124" cy="168" rx="12" ry="25" transform="rotate(-18 124 168)"/>`;
   const tail = `M70 206 C 22 206, 14 160, 31 139 C 38 131, 48 137, 42 146 C 29 166, 36 190, 72 193 Z`;
   return `
   <g>
@@ -110,7 +114,7 @@ function catSide() {
       <ellipse cx="100" cy="180" rx="44" ry="48"/>
       <rect x="76" y="204" width="24" height="42" rx="12"/>
       <ellipse cx="94" cy="245" rx="16" ry="8"/>
-      <ellipse cx="124" cy="168" rx="12" ry="25" transform="rotate(-18 124 168)"/>
+      ${arm}
     </g>
     <g clip-path="url(#body-${id})">
       <ellipse cx="80" cy="176" rx="28" ry="26" fill="${c.black}"/>
@@ -138,8 +142,12 @@ function catSide() {
   </g>`;
 }
 
-function catBack() {
-  const c = CAT, id = 'back';
+function catBack(opts = {}) {
+  const c = CAT, id = 'back' + (opts.uid || '');
+  // opts.draw：畫面左側的手往左上方舉起（面對板子畫圖），手掌在 (30, 92)
+  const leftArm = opts.draw
+    ? `<ellipse cx="44" cy="122" rx="13" ry="32" transform="rotate(-26 44 122)"/><circle cx="30" cy="92" r="12"/>`
+    : `<ellipse cx="54" cy="166" rx="14" ry="25" transform="rotate(20 54 166)"/>`;
     return `
   <g>
     <defs>
@@ -153,7 +161,7 @@ function catBack() {
       <rect x="104" y="200" width="24" height="44" rx="12"/>
       <ellipse cx="84" cy="244" rx="15" ry="8"/>
       <ellipse cx="116" cy="244" rx="15" ry="8"/>
-      <ellipse cx="54" cy="166" rx="14" ry="25" transform="rotate(20 54 166)"/>
+      ${leftArm}
       <ellipse cx="146" cy="166" rx="14" ry="25" transform="rotate(-20 146 166)"/>
     </g>
     <!-- 背面：橘斑在畫面右、黑棕斑在左下 -->

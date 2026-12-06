@@ -105,3 +105,31 @@ body { display: flex; justify-content: center; padding: 24px 0; }
 .t004 .mini .newrow td { background: #EAF4EE; color: var(--ok); }
 .t004 .dbset { font-family: var(--title-font); font-size: .78em; margin-top: .5em; text-align: center; }
 .t004 .ref { white-space: nowrap; }
+
+/* ===== 005 專用（.t005）：Chen 表示法小圖 ===== */
+.t005 .erd { width: 100%; max-width: 440px; height: auto; overflow: visible; }
+.t005 .erd .ent { fill: #E3EDF8; }
+.t005 .erd .att { fill: #fff; stroke: var(--ink); stroke-width: 1.5; }
+.t005 .erd .att.hot { fill: #FBE9E4; stroke: var(--bad); }
+.t005 .erd .rel { fill: #F2F3F6; stroke: var(--ink); stroke-width: 1.5; }
+.t005 .erd .ln { stroke: var(--ink); stroke-width: 2; }
+.t005 .erd .key { stroke: var(--ink); stroke-width: 1.5; }
+.t005 .erd .t { font-family: var(--title-font); font-size: 17px; fill: var(--ink); text-anchor: middle; }
+.t005 .erd .t.s { font-family: var(--body-font); font-size: 15px; }
+.t005 .erd .t.hot { fill: var(--bad); }
+.t005 .erd .lab { font-family: var(--title-font); font-size: 14px; fill: var(--muted); }
+.t005 .erd .arr { font-size: 24px; fill: var(--muted); text-anchor: middle; }
+.t005 .erd .card-n { font-family: var(--title-font); font-size: 19px; fill: var(--accent); text-anchor: middle; }
+.t005 .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: .3em .9em; margin-top: .5em; font-family: var(--body-font); font-size: .72em; color: var(--muted); }
+.t005 .legend.col { flex-direction: column; align-items: flex-start; gap: .2em; }
+.t005 .legend i { display: inline-block; width: 1.2em; height: .75em; margin-right: .3em; vertical-align: -.05em; }
+.t005 .legend .k-rect { background: #E3EDF8; }
+.t005 .legend .k-oval { border: 1.5px solid var(--ink); border-radius: 50%; }
+.t005 .legend .k-dia { background: #F2F3F6; border: 1.5px solid var(--ink); transform: rotate(45deg) scale(.7); width: .9em; height: .9em; }
+.t005 .legend u { text-underline-offset: .2em; color: var(--ink); }
+.t005 .legend b { font-weight: 400; font-family: var(--title-font); }
+.t005 .legend .hot { color: var(--bad); }
+.t005 .legend .acc { color: var(--accent); }
+.t005 .ref { white-space: nowrap; }
+.size-9x16 .t005 .erd { max-width: 390px; }
+.size-9x16 .t005 .legend { margin-top: .3em; }
