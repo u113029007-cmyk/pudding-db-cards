@@ -1,0 +1,171 @@
+/* ===== 第 ③ 階段：風格層（疊在 layout.css 上） ===== */
+:root {
+  --paper: #EFE4CF;
+  --ink: #1F2A44;
+  --muted: #6B604E;
+  --line: #CDBB98;
+  --accent: var(--topic, #C48A10);        /* 主題主色（每個主題換） */
+  --accent-soft: var(--topic-soft, #F4DFA6);
+  --cell: #FBF6EA;
+  --bad: #B5523B;
+}
+html { background: #bbb; }
+
+/* 牛皮紙背景：底色 + 斑點 + 顆粒 */
+.card { position: relative; background: var(--paper); }
+.card::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background-image:
+    radial-gradient(circle at 13% 27%, rgba(90,70,40,.35) 0 1.2px, transparent 1.6px),
+    radial-gradient(circle at 71% 63%, rgba(90,70,40,.30) 0 1px, transparent 1.4px),
+    radial-gradient(circle at 42% 88%, rgba(90,70,40,.30) 0 1.3px, transparent 1.7px),
+    radial-gradient(circle at 88% 12%, rgba(90,70,40,.25) 0 1px, transparent 1.4px);
+  background-size: 173px 151px, 211px 197px, 263px 229px, 139px 167px;
+}
+.card::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0; opacity: .22; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .28  0 0 0 0 .18  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.card > * { position: relative; z-index: 1; }
+
+/* 文字與分隔線 */
+.domain { color: var(--muted); }
+.subtitle { color: var(--muted); }
+.num { color: var(--accent); }
+.point { border-top: 2px dashed var(--line); position: relative; }
+.sources { color: var(--muted); border-top: 1.5px dashed var(--line); }
+
+/* 說明圖表換成紙感配色，無描邊感 */
+.mini th, .mini td { border: 1.5px solid var(--line); }
+.mini th { background: #E6D7B8; }
+.mini td { background: var(--cell); }
+.mini .pk, .mini .fk { background: var(--accent-soft); color: #7A5508; }
+.tag { background: var(--accent); }
+.arrow { color: var(--accent); }
+.insert { border-color: var(--bad); color: var(--bad); background: rgba(255,255,255,.35); }
+.chip { border: 1.5px solid var(--line); background: var(--cell); }
+.chip code { color: #7A5508; }
+
+/* 插圖容器 */
+.illus { position: absolute; z-index: 2; pointer-events: none; }
+.illus svg { display: block; width: 100%; height: auto; overflow: visible; }
+.deco { position: absolute; z-index: 2; pointer-events: none; }
+
+/* ===== v2：白紙卡片提高對比、更活潑 ===== */
+:root { --sheet: #FFFDF8; --shadow: rgba(140,110,60,.22); }
+.points { gap: 1.3em; }
+.point {
+  background: var(--sheet); border: none; border-radius: 16px;
+  padding: 1.1em 1.3em 1em; box-shadow: 6px 6px 0 var(--shadow);
+}
+.point:nth-of-type(1) { transform: rotate(-0.6deg); }
+.point:nth-of-type(2) { transform: rotate(0.5deg); }
+.point:nth-of-type(3) { transform: rotate(-0.4deg); }
+/* 紙膠帶 */
+.point::before {
+  content: ""; position: absolute; top: -.55em; left: 2.2em; width: 4.6em; height: 1.1em; z-index: 3;
+  background: var(--accent-soft); opacity: .9; transform: rotate(-5deg);
+  background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.35) 0 .3em, transparent .3em .6em);
+}
+.point:nth-of-type(2)::before { left: auto; right: 2.6em; transform: rotate(4deg); background-color: #F2C4B4; }
+/* 重點編號：圓角標籤 */
+.num { display: inline-block; background: var(--accent); color: #fff; border-radius: 999px; padding: .05em .7em; font-size: .85em; }
+/* 小標：螢光筆底線 */
+.point h2 span.hl, .point h2 { background: linear-gradient(transparent 62%, var(--accent-soft) 62%, var(--accent-soft) 92%, transparent 92%); display: inline; }
+.point .text h2 { display: inline-block; margin-top: .35em; }
+/* 標題更活潑 */
+.title { letter-spacing: .02em; }
+.title::after { content: ""; display: block; width: 2.2em; height: .14em; border-radius: 999px; background: var(--accent); margin-top: .12em; }
+/* 出處放在淡白底上 */
+.sources { background: rgba(255,253,248,.75); border: none; border-radius: 12px; padding: .7em 1em; color: #4E4636; }
+.mini td { background: #FFFFFF; }
+.chip { background: #fff; }
+/* 編號標籤固定獨立一行，小標在下一行，三塊一致 */
+.point .text h2 { display: table; margin-top: .3em; }
+/* A4：說明圖表靠上，下方留給插圖 */
+.size-a4 .point .fig { justify-content: flex-start; padding-top: .4em; }
+/* 9:16：白紙卡片多了內距，字級略縮以免溢出 */
+.size-9x16 .card { font-size: 22.5px; }
+.size-9x16 .points { gap: 1.1em; justify-content: flex-start; }
+.size-9x16 .point { padding: 1em 1.3em .9em; }
+/* 16:9：卡片上緣留空間給探頭的布丁 */
+.size-16x9 .points { margin-top: 2.2em; }
+/* 16:9：說明圖表靠左，右側留給插圖 */
+.size-16x9 .point .fig { align-items: flex-start; }
+.size-9x16 .points { justify-content: space-between; }
+/* 封面與海報 */
+.cover .big::after, .poster .slogan .hl { }
+.poster .slogan .hl { background: linear-gradient(transparent 60%, var(--accent-soft) 60%, var(--accent-soft) 92%, transparent 92%); }
+.cover .badge, .poster .explain { background: var(--sheet); box-shadow: 6px 6px 0 var(--shadow); }
+.cover .badge b { color: var(--accent); font-weight: 400; }
+.cover .big { color: var(--ink); }
+.cover .big::after { content: ""; display: block; width: 1.6em; height: .1em; border-radius: 999px; background: var(--accent); margin-top: .08em; }
+/* 封面、海報：直接放在牛皮紙上的小字加深 */
+.cover .kicker, .poster .kicker, .cover .lead { color: #4A4232; }
+.poster .explain { font-size: 1.3em; }
+.poster .foot { font-size: .78em; color: #4A4232; margin-top: 1em; }
+/* 主題深色字（主鍵欄文字、程式碼），各主題可在 illus.js 設定 --topic-ink */
+.mini .pk, .mini .fk, .chip code { color: var(--topic-ink, #7A5508); }
+/* 002 正規化：拆表結構圖套紙感配色 */
+.schema { border: 1.5px solid var(--line); background: #fff; }
+.split .nf { background: var(--accent); }
+/* 002 專用（.t002）：小標螢光底線跟著每一行文字，斷行時不會拉滿整行 */
+.t002 .point .text h2 { background: none; display: block; }
+.t002 .point h2 .hl { background: linear-gradient(transparent 62%, var(--accent-soft) 62%, var(--accent-soft) 92%, transparent 92%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+/* ===== 003 MySQL 與 MariaDB：說明圖表套紙感配色 ===== */
+.t003 .point .text h2 { background: none; display: block; }
+.t003 .point h2 .hl { background: linear-gradient(transparent 62%, var(--accent-soft) 62%, var(--accent-soft) 92%, transparent 92%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.t003 .flow .node { border: 1.5px solid var(--line); background: #fff; }
+.t003 .flow .node.lang { border-color: var(--accent); }
+.t003 .flow .node.soft { background: var(--accent-soft); border-color: var(--accent-soft); }
+.t003 .flow .node code { color: var(--topic-ink); }
+.t003 .flow .to, .t003 .tl .forkmark { color: var(--accent); }
+.t003 .tl .ev { border: 1.5px solid var(--line); background: #fff; }
+.t003 .tl .ev.ghost { border: none; background: none; }
+.t003 .tl .lane.ma .ev:not(.ghost) { background: var(--accent-soft); border-color: var(--accent-soft); }
+.t003 .mini.cmp .k { background: #E6D7B8; }
+.t003 .mini.cmp .same { color: #2E6B47; }
+.t003 .mini.cmp .diff { color: var(--topic-ink); }
+.t003 .trivia { border: 1.5px dashed var(--accent); background: #fff; color: #4E4636; }
+/* 003 專用（.t003）：16:9 字級微調，三欄才放得下內文、圖表與插圖 */
+.size-16x9 .t003 .point p { font-size: .9em; line-height: 1.55; }
+.size-16x9 .t003 .point h2 { font-size: 1.18em; }
+.size-16x9 .t003 .point .fig { font-size: .86em; margin-top: .5em; }
+.size-16x9 .t003 .points { gap: 1.1em; }
+.size-16x9 .t003 .sources { margin-top: .9em; }
+.size-a4 .t003 .point p { font-size: .97em; line-height: 1.58; }
+.size-a4 .t003 .point h2 { font-size: 1.4em; }
+.size-a4 .t003 .point .fig { font-size: .92em; }
+.t003 .ref { white-space: nowrap; }
+.size-16x9 .t003 .trivia { max-width: 74%; align-self: flex-start; }
+.size-9x16 .t003 .point p { font-size: .98em; line-height: 1.55; }
+.size-9x16 .t003 .point .fig { font-size: .92em; }
+.size-9x16 .t003 .points { gap: .9em; }
+.size-9x16 .t003 .trivia { margin-top: 4.6em; }
+/* 004 專用（.t004）：灰藍主色的圖表配色、小標螢光底線跟著每一行 */
+.t004 .point .text h2 { background: none; display: block; }
+.t004 .point h2 .hl { background: linear-gradient(transparent 62%, var(--accent-soft) 62%, var(--accent-soft) 92%, transparent 92%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.t004 .erd .ent { background: var(--accent); color: #fff; }
+.t004 .erd .ent small { color: var(--accent-soft); }
+.t004 .erd .rel { background: var(--accent-soft); }
+.t004 .erd .ln { background: var(--ink); }
+.t004 .sdg .at { border: 1.5px solid var(--line); background: #fff; }
+.t004 .sdg .fkc { background: var(--accent-soft); color: var(--topic-ink); }
+.t004 .sdg .down { color: var(--accent); }
+.t004 .mini .pk { color: var(--topic-ink); }
+.t004 .mini th.pk { background: var(--accent-soft); }
+.t004 .mini .newrow td { background: #E4EFE6; color: #2E6B47; }
+.t004 .mini .newrow td.pk { color: #2E6B47; }
+/* 004 專用（.t004）：字級微調，白紙卡片內距加大後內文、圖表與插圖才放得下 */
+.t004 .ref { white-space: nowrap; }
+.size-16x9 .t004 .point p { font-size: .9em; line-height: 1.55; }
+.size-16x9 .t004 .point h2 { font-size: 1.18em; }
+.size-16x9 .t004 .point .fig { font-size: .86em; margin-top: .5em; }
+.size-16x9 .t004 .points { gap: 1.1em; }
+.size-16x9 .t004 .sources { margin-top: .9em; }
+.size-a4 .t004 .point p { font-size: .97em; line-height: 1.58; }
+.size-a4 .t004 .point h2 { font-size: 1.4em; }
+.size-a4 .t004 .point .fig { font-size: .92em; }
+.size-9x16 .t004 .point p { font-size: .98em; line-height: 1.55; }
+.size-9x16 .t004 .point .fig { font-size: .92em; }
+.size-9x16 .t004 .points { gap: .9em; }

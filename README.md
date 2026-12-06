@@ -20,7 +20,7 @@
 | 重點數 | 每張 3 個 |
 | 產出 | 每個主題 5 張：學習圖卡 A4、16:9、9:16＋主題封面 16:9＋手機海報 9:16 |
 | 出處 | APA 第 7 版，印在圖卡上 |
-| 風格 | 見 `pudding-db-cards.skill`（牛皮紙扁平插畫＋三花貓布丁） |
+| 風格 | 見 [`skill/pudding-db-cards/SKILL.md`](skill/pudding-db-cards/SKILL.md)（牛皮紙扁平插畫＋三花貓布丁）；安裝用的壓縮檔是 `pudding-db-cards.skill` |
 | 插圖 | HTML + SVG 向量插圖 |
 | PNG 轉檔 | Playwright 瀏覽器自動截圖 |
 
