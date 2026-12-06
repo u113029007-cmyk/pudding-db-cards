@@ -1,0 +1,66 @@
+<div class="card t003">
+  <div class="domain">資料庫原理</div>
+  <h1 class="title">MySQL 與 MariaDB</h1>
+  <div class="subtitle">MySQL 是語言還是軟體？它和 MariaDB 又差在哪裡？</div>
+
+  <div class="points">
+    <section class="point">
+      <div class="text">
+        <div class="num">重點 1</div>
+        <h2><span class="hl">MySQL 是軟體，SQL 才是語言</span></h2>
+        <p>MySQL 是一套資料庫管理系統（DBMS），由 Oracle 公司開發、發行並提供支援。<span class="ref">[1]</span>名稱裡的 SQL 是結構化查詢語言，是存取資料庫最常用的標準化語言，由 ANSI/ISO SQL 標準定義。<span class="ref">[1]</span>也就是說，MySQL 是讓我們用 SQL 管理資料的軟體，SQL 本身才是語言。</p>
+      </div>
+      <div class="fig">
+        <div class="flow">
+          <div class="node lang"><b>SQL</b><span>語言</span><code>SELECT …</code></div>
+          <div class="to">→</div>
+          <div class="node soft"><b>MySQL</b><span>軟體（DBMS）</span></div>
+          <div class="to">→</div>
+          <div class="node data"><b>資料庫</b><span>資料表</span></div>
+        </div>
+        <div class="note">用 SQL 下指令，MySQL 負責去處理資料</div>
+      </div>
+    </section>
+
+    <section class="point">
+      <div class="text">
+        <div class="num">重點 2</div>
+        <h2><span class="hl">MariaDB 是從 MySQL 分出來的</span></h2>
+        <p>2009 年 Oracle 買下 MySQL 後，MySQL 創辦人 Monty Widenius 擔心 Oracle 的管理方式，把專案分支（fork）出去，取名為 MariaDB。<span class="ref">[2]</span>到 5.5 版為止，MariaDB 的版本號都跟著 MySQL；2012 年 MariaDB 推出 10.0、MySQL 推出 5.6，從此各走各的。<span class="ref">[2]</span></p>
+      </div>
+      <div class="fig">
+        <div class="tl">
+          <div class="lane my"><span class="lbl">MySQL</span><span class="ev">2009 Oracle 買下</span><span class="ev">5.5</span><span class="ev">2012：5.6</span></div>
+          <div class="forkmark">↘ 2009 分支</div>
+          <div class="lane ma"><span class="lbl">MariaDB</span><span class="ev ghost"></span><span class="ev">5.5</span><span class="ev">2012：10.0</span></div>
+        </div>
+        <div class="note">5.5 以前版本號相同，之後分開</div>
+        <div class="trivia">小知識：MySQL 和 MariaDB 分別以創辦人 Monty 的兩個女兒 My、Maria 命名。<span class="ref">[2]</span></div>
+      </div>
+    </section>
+
+    <section class="point">
+      <div class="text">
+        <div class="num">重點 3</div>
+        <h2><span class="hl">高度相容，但越走越不同</span></h2>
+        <p>MariaDB 的用戶端協定和 MySQL 相容，MySQL 的連接器不用修改就能連上，很多情況下換裝後資料檔不必轉換。<span class="ref">[3]</span>不過 MariaDB 多了許多 MySQL 沒有的選項、擴充與儲存引擎，差異每一版都在變大，官方已不再稱它是「直接替換」。<span class="ref">[2][3]</span></p>
+      </div>
+      <div class="fig">
+        <table class="mini cmp">
+          <tr><th></th><th>MySQL</th><th>MariaDB</th></tr>
+          <tr><td class="k">授權</td><td>GPL＋商業授權</td><td>GPLv2</td></tr>
+          <tr><td class="k">用戶端協定</td><td colspan="2" class="same">相容</td></tr>
+          <tr><td class="k">連接器</td><td colspan="2" class="same">同一套，不用改</td></tr>
+          <tr><td class="k">MariaDB 新增</td><td colspan="2" class="diff">MySQL 沒有的選項、擴充、儲存引擎</td></tr>
+        </table>
+        <div class="note">授權列出自 [1][2]，其餘出自 [3]</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="sources">
+    [1] Oracle Corporation. (n.d.). 1.2.1 What is MySQL? In <i>MySQL 8.0 reference manual</i>. Retrieved December 5, 2026, from https://dev.mysql.com/doc/refman/8.0/en/what-is-mysql.html<br>
+    [2] MariaDB Foundation. (n.d.). <i>MariaDB in brief</i>. Retrieved December 5, 2026, from https://mariadb.org/en/<br>
+    [3] MariaDB plc. (n.d.). MariaDB versus MySQL: Compatibility. In <i>MariaDB documentation</i>. Retrieved December 5, 2026, from https://mariadb.com/docs/release-notes/community-server/about/compatibility-and-differences/mariadb-vs-mysql-compatibility
+  </div>
+</div>

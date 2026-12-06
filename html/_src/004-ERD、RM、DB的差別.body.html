@@ -1,0 +1,69 @@
+<div class="card t004">
+  <div class="domain">資料庫原理</div>
+  <h1 class="title">ERD、RM、DB 的差別</h1>
+  <div class="subtitle">先畫關係、再定表格、最後才存資料，三樣東西分別在哪一步？</div>
+
+  <div class="points">
+    <section class="point">
+      <div class="text">
+        <div class="num">重點 1</div>
+        <h2><span class="hl">ERD，畫出實體和關係</span></h2>
+        <p>實體關係模型把現實世界看成一個個「實體」，以及實體之間的「關係」。<span class="ref">[1]</span>ERD（實體關係圖）就是這個模型的畫法：實體集合畫成長方形，關係集合畫成菱形。<span class="ref">[3]</span>它用在資料庫設計的概念設計階段，這時還不談表格怎麼存。<span class="ref">[2][3]</span></p>
+      </div>
+      <div class="fig">
+        <div class="erd">
+          <div class="ent">instructor<small>教師</small></div>
+          <div class="ln"></div>
+          <div class="rel"><span>inst_dept</span></div>
+          <div class="ln"></div>
+          <div class="ent">department<small>系所</small></div>
+        </div>
+        <div class="note">長方形是實體集合，菱形是關係集合（例子取自 [3]）</div>
+      </div>
+    </section>
+
+    <section class="point">
+      <div class="text">
+        <div class="num">重點 2</div>
+        <h2><span class="hl">RM，定出每張表的結構</span></h2>
+        <p>關聯綱要的寫法是「表名(欄位1, 欄位2, …)」；把整個資料庫的關聯綱要畫在一起，主鍵加底線，外鍵用箭頭連到它參照的表。<span class="ref">[2][3]</span>ERD 轉成關聯綱要有固定步驟：每個實體變成一張表，一對多在「多」那一端加外鍵，多對多另外開一張表。<span class="ref">[2]</span></p>
+      </div>
+      <div class="fig">
+        <div class="sdg">
+          <div class="rn">instructor</div>
+          <div class="at pkc">ID</div><div class="at">name</div><div class="at fkc">dept_name</div><div class="at">salary</div>
+          <div class="down"><b>↓</b></div>
+          <div class="rn r2">department</div>
+          <div class="at pkc r2c3">dept_name</div><div class="at">building</div><div class="at more">…</div>
+        </div>
+        <div class="note">底線為主鍵；箭頭從外鍵指向它參照的表</div>
+      </div>
+    </section>
+
+    <section class="point">
+      <div class="text">
+        <div class="num">重點 3</div>
+        <h2><span class="hl">DB，真正存進去的資料</span></h2>
+        <p>資料庫綱要描述結構、資料型態和限制，很少變動；資料庫狀態（又稱實例）是某個時間點實際存著的資料，每次更新都會改變。<span class="ref">[2]</span>在關聯模型裡，資料庫狀態就是每個關聯綱要各自存著的那組資料列合在一起，課本把它記作 DB。<span class="ref">[2]</span></p>
+      </div>
+      <div class="fig">
+        <table class="mini">
+          <caption>instructor 某個時間點的資料</caption>
+          <tr><th class="pk">ID</th><th>name</th><th>dept_name</th><th>salary</th></tr>
+          <tr><td class="pk">101</td><td>陳老師</td><td>資管</td><td>60000</td></tr>
+          <tr><td class="pk">102</td><td>林老師</td><td>醫管</td><td>58000</td></tr>
+          <tr class="newrow"><td class="pk">103</td><td>黃老師</td><td>資管</td><td>55000</td></tr>
+        </table>
+        <div class="note">新增一列，綱要不變，狀態就變了</div>
+        <div class="dbset">DB ＝ { instructor 的資料列, department 的資料列, … }</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="sources">
+    表格內的資料為示意。<br>
+    [1] Chen, P. P.-S. (1976). The entity-relationship model: Toward a unified view of data. <i>ACM Transactions on Database Systems, 1</i>(1), 9–36. https://doi.org/10.1145/320434.320440<br>
+    [2] Elmasri, R., &amp; Navathe, S. B. (2016). <i>Fundamentals of database systems</i> (7th ed.). Pearson.<br>
+    [3] Silberschatz, A., Korth, H. F., &amp; Sudarshan, S. (2020). <i>Database system concepts</i> (7th ed.). McGraw-Hill Education.
+  </div>
+</div>

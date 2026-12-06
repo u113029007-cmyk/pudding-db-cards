@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>正規化（16x9）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&display=swap">
+<style>
+/* ===== 單張圖卡專案：第 ② 階段共用排版（純內容與排版，無美化） ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: #ddd; }
+body { display: flex; justify-content: center; padding: 24px 0; }
+
+:root {
+  --ink: #1F2A44;      /* 文字 */
+  --muted: #5B6478;    /* 次要文字 */
+  --line: #C9CDD6;     /* 線條 */
+  --accent: #2F6FB5;   /* 圖表標示色（主鍵／外鍵） */
+  --ok: #2E7D4F;
+  --bad: #B23A3A;
+  --title-font: 'Huninn', 'Noto Sans TC', sans-serif;
+  --body-font: 'Iansui', 'Noto Sans TC', sans-serif;
+}
+
+/* 畫布：三種尺寸，四邊留白 */
+.card { background: #fff; color: var(--ink); display: flex; flex-direction: column; overflow: hidden; }
+.size-a4   .card { width: 794px;  height: 1123px; padding: 60px 64px 48px; font-size: 15px; }
+.size-16x9 .card { width: 1920px; height: 1080px; padding: 80px 110px 64px; font-size: 24px; }
+.size-9x16 .card { width: 1080px; height: 1920px; padding: 96px 90px 80px; font-size: 24px; }
+
+/* 標頭：上方小字領域、下一行大字主題 */
+.domain { font-family: var(--title-font); font-size: 1.15em; color: var(--muted); letter-spacing: .08em; }
+.title  { font-family: var(--title-font); font-size: 3.2em; line-height: 1.15; margin-top: .15em; }
+.subtitle { font-family: var(--body-font); font-size: 1.15em; color: var(--muted); margin-top: .4em; }
+
+/* 三個重點 */
+.points { flex: 1; display: flex; gap: 1.6em; margin-top: 1.8em; min-height: 0; }
+.size-a4 .points, .size-9x16 .points { flex-direction: column; }
+.point { flex: 1; display: flex; gap: 1.2em; border-top: 2px solid var(--line); padding-top: 1em; min-height: 0; }
+.size-16x9 .point { flex-direction: column; }
+.size-9x16 .point { flex-direction: column; gap: .8em; }
+.point .text { flex: 1.1; }
+.point .fig  { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.size-16x9 .point .fig { justify-content: flex-start; }
+.num { font-family: var(--title-font); color: var(--accent); font-size: 1em; }
+.point h2 { font-family: var(--title-font); font-size: 1.55em; margin: .1em 0 .4em; font-weight: 400; }
+.point p  { font-family: var(--body-font); font-size: 1.05em; line-height: 1.7; }
+.ref { font-size: .7em; vertical-align: super; color: var(--muted); }
+
+/* 說明用圖表：迷你資料表 */
+.mini { border-collapse: collapse; font-family: var(--body-font); font-size: .85em; background: #fff; }
+.mini caption { font-family: var(--title-font); text-align: left; padding-bottom: .25em; font-size: .95em; }
+.mini th, .mini td { border: 1px solid var(--line); padding: .25em .6em; text-align: center; }
+.mini th { background: #F2F3F6; font-weight: 400; }
+.mini .pk { background: #E3EDF8; color: var(--accent); font-weight: 700; }
+.mini .fk { background: #E3EDF8; color: var(--accent); font-weight: 700; }
+.tag { display: inline-block; font-family: var(--title-font); font-size: .72em; color: #fff; background: var(--accent); border-radius: .3em; padding: 0 .35em; margin-left: .25em; }
+.figrow { display: flex; align-items: center; gap: .6em; }
+.arrow { font-family: var(--title-font); color: var(--accent); font-size: .85em; text-align: center; line-height: 1.2; }
+.arrow b { font-size: 1.6em; display: block; }
+.note { font-family: var(--body-font); font-size: .72em; color: var(--muted); margin-top: .4em; text-align: center; }
+
+/* 參照完整性：新增被拒、刪除選項 */
+.insert { font-family: var(--body-font); font-size: .85em; border: 1.5px dashed var(--bad); color: var(--bad); padding: .3em .7em; border-radius: .4em; }
+.insert b { font-family: var(--title-font); font-weight: 400; }
+.chips { display: flex; gap: .4em; margin-top: .6em; flex-wrap: wrap; justify-content: center; }
+.chip { font-family: var(--body-font); font-size: .78em; border: 1px solid var(--line); border-radius: .4em; padding: .2em .5em; text-align: center; line-height: 1.3; }
+.chip code { font-family: Consolas, monospace; color: var(--accent); display: block; font-size: .95em; }
+
+/* 出處 */
+.sources { font-family: var(--body-font); font-size: .68em; color: var(--muted); line-height: 1.5; border-top: 1px solid var(--line); padding-top: .7em; margin-top: 1.2em; }
+.sources i { font-style: italic; }
+.size-16x9 .sources { font-size: .6em; }
+
+/* 修正：9:16 不壓縮重點區塊，改為依內容高度排列 */
+.size-9x16 .points { justify-content: space-between; gap: 1em; }
+.size-9x16 .point { flex: none; }
+.arrow { white-space: nowrap; }
+
+/* ===== 其他用途：系列封面（16:9）與手機海報（9:16） ===== */
+.cover, .poster { justify-content: center; }
+.cover .kicker, .poster .kicker { font-family: var(--title-font); font-size: 1.1em; color: var(--muted); letter-spacing: .1em; }
+.cover .big { font-family: var(--title-font); font-size: 5.2em; line-height: 1.1; margin: .15em 0 .2em; }
+.cover .lead { font-family: var(--body-font); font-size: 1.35em; color: var(--muted); max-width: 22em; line-height: 1.6; }
+.cover .badge { display: inline-block; margin-top: 1.6em; font-family: var(--title-font); font-size: 1.05em; padding: .5em 1.1em; border-radius: .6em; background: #fff; }
+.cover .foot, .poster .foot { margin-top: auto; font-family: var(--body-font); font-size: .7em; color: var(--muted); }
+
+.poster { justify-content: flex-start; }
+.poster .slogan { font-family: var(--title-font); font-size: 3.4em; line-height: 1.25; margin-top: .4em; }
+.poster .stage { flex: 1; }
+.poster .explain { background: #fff; border-radius: .8em; padding: 1em 1.2em; font-family: var(--body-font); font-size: 1.05em; line-height: 1.7; }
+.poster .explain b { font-family: var(--title-font); font-weight: 400; }
+
+/* ===== 002 正規化：重複、矛盾、多值欄、拆表結構 ===== */
+.mini .dup { background: #F2F3F6; }
+.mini .bad { background: #F8E3E3; color: var(--bad); font-weight: 700; }
+.mini .multi { background: #F8E3E3; color: var(--bad); }
+.split { display: grid; grid-template-columns: auto auto auto auto; grid-template-rows: auto auto; column-gap: .45em; row-gap: .25em; align-items: center; font-family: var(--body-font); font-size: .8em; margin-bottom: .5em; }
+.split .nf { grid-row: 1 / 3; font-family: var(--title-font); color: #fff; background: var(--accent); border-radius: .35em; padding: .1em .4em; }
+.split .schema:nth-of-type(2) { grid-row: 1 / 3; grid-column: 2; }
+.split .to { grid-row: 1 / 3; grid-column: 3; font-family: var(--title-font); color: var(--accent); font-size: 1.3em; }
+.split .schema:nth-of-type(4), .split .schema:nth-of-type(5) { grid-column: 4; }
+.schema { border: 1px solid var(--line); border-radius: .3em; padding: .15em .45em; white-space: nowrap; }
+.schema u { text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.schema s { color: var(--bad); }
+.mini th, .mini td { white-space: nowrap; }
+.size-a4 .split { font-size: .74em; }
+.size-a4 .figrow .mini { font-size: .78em; }
+.size-9x16 .point p { line-height: 1.62; }
+.size-9x16 .split { margin-bottom: .35em; }
+.size-9x16 .sources { margin-top: 1.6em; }
+/* 002 專用（.t002）：字級微調，留空間給插圖 */
+.size-16x9 .t002 .point p { font-size: .98em; line-height: 1.6; }
+.size-16x9 .t002 .point h2 { font-size: 1.27em; }
+.size-16x9 .t002 .mini { font-size: .8em; }
+.size-a4 .t002 .point p { font-size: 1em; line-height: 1.6; }
+.size-a4 .t002 .point h2 { font-size: 1.45em; }
+
+</style></head>
+<body class="size-16x9">
+<div class="card t002">
+  <div class="domain">資料庫原理</div>
+  <h1 class="title">正規化</h1>
+  <div class="subtitle">同一件事只記一次，資料表要怎麼拆才不會互相矛盾？</div>
+
+  <div class="points">
+    <section class="point">
+      <div class="text">
+        <div class="num">重點 1</div>
+        <h2><span class="hl">資料重複，就會出問題</span></h2>
+        <p>正規化規則的目的，是避免更新異常與資料不一致。<span class="ref">[2]</span>例如每筆庫存紀錄都寫一次倉庫地址，地址一改就要改很多筆，漏改一筆就會出現同一倉庫兩個地址；倉庫暫時沒放零件時，地址甚至沒有地方記。<span class="ref">[2]</span></p>
+      </div>
+      <div class="fig">
+        <table class="mini">
+          <caption>庫存</caption>
+          <tr><th>零件</th><th>倉庫</th><th>數量</th><th>倉庫地址</th></tr>
+          <tr><td>P1</td><td>W1</td><td>50</td><td class="dup">中山路 8 號</td></tr>
+          <tr><td>P2</td><td>W1</td><td>30</td><td class="dup">中山路 8 號</td></tr>
+          <tr><td>P3</td><td>W1</td><td>20</td><td class="bad">中山路 2 號</td></tr>
+        </table>
+        <div class="note">同一個 W1 倉庫，出現兩個地址</div>
+      </div>
+    </section>
+
+    <section class="point">
+      <div class="text">
+        <div class="num">重點 2</div>
+        <h2><span class="hl">第一正規化，一格只放一個值</span></h2>
+        <p>欄位都是單純值的關聯，可以直接存成二維表格；如果一個欄位裡塞了一整組資料（例如員工的工作經歷、子女），就要把它拆成另一張表，Codd 把這個步驟稱為正規化。<span class="ref">[1]</span>拆出去的表要帶著原本的主鍵，例如「子女」表帶著員工編號，才知道是誰的子女。<span class="ref">[1]</span></p>
+      </div>
+      <div class="fig">
+        <div class="figrow">
+          <table class="mini">
+            <caption>員工（拆之前）</caption>
+            <tr><th>員工編號</th><th>子女</th></tr>
+            <tr><td>E1</td><td class="multi">小安、小禾</td></tr>
+          </table>
+          <div class="arrow"><b>→</b>拆表</div>
+          <table class="mini">
+            <caption>子女</caption>
+            <tr><th class="pk">員工編號</th><th class="pk">子女姓名</th></tr>
+            <tr><td class="pk">E1</td><td>小安</td></tr>
+            <tr><td class="pk">E1</td><td>小禾</td></tr>
+          </table>
+        </div>
+        <div class="note">有底色的是主鍵；員工編號跟著拆出去</div>
+      </div>
+    </section>
+
+    <section class="point">
+      <div class="text">
+        <div class="num">重點 3</div>
+        <h2><span class="hl">第二、第三正規化，只跟「鍵」有關</span></h2>
+        <p>非鍵欄位必須描述「鍵、整個鍵，而且只有鍵」。<span class="ref">[2]</span>倉庫地址只跟複合鍵（零件, 倉庫）中的倉庫有關，違反第二正規化；部門所在地跟著部門而不是員工，違反第三正規化，解法都是拆成兩張表。<span class="ref">[2]</span></p>
+      </div>
+      <div class="fig">
+        <div class="split">
+          <div class="nf">2NF</div>
+          <div class="schema"><u>零件</u>, <u>倉庫</u>, 數量, <s>倉庫地址</s></div>
+          <div class="to">→</div>
+          <div class="schema"><u>零件</u>, <u>倉庫</u>, 數量</div>
+          <div class="schema"><u>倉庫</u>, 倉庫地址</div>
+        </div>
+        <div class="split">
+          <div class="nf">3NF</div>
+          <div class="schema"><u>員工</u>, 部門, <s>所在地</s></div>
+          <div class="to">→</div>
+          <div class="schema"><u>員工</u>, 部門</div>
+          <div class="schema"><u>部門</u>, 所在地</div>
+        </div>
+        <div class="note">底線為鍵；紅色刪除線是放錯表的欄位</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="sources">
+    補充：正規化可能讓查詢變慢，效能需要時不一定要做到最高的正規化。[2]　表格內的資料為示意。<br>
+    [1] Codd, E. F. (1970). A relational model of data for large shared data banks. <i>Communications of the ACM, 13</i>(6), 377–387. https://doi.org/10.1145/362384.362685<br>
+    [2] Kent, W. (1983). A simple guide to five normal forms in relational database theory. <i>Communications of the ACM, 26</i>(2), 120–125. https://doi.org/10.1145/358024.358054
+  </div>
+</div>
+
+</body></html>

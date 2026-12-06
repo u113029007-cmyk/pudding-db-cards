@@ -1,0 +1,81 @@
+<div class="card t002">
+  <div class="domain">資料庫原理</div>
+  <h1 class="title">正規化</h1>
+  <div class="subtitle">同一件事只記一次，資料表要怎麼拆才不會互相矛盾？</div>
+
+  <div class="points">
+    <section class="point">
+      <div class="text">
+        <div class="num">重點 1</div>
+        <h2><span class="hl">資料重複，就會出問題</span></h2>
+        <p>正規化規則的目的，是避免更新異常與資料不一致。<span class="ref">[2]</span>例如每筆庫存紀錄都寫一次倉庫地址，地址一改就要改很多筆，漏改一筆就會出現同一倉庫兩個地址；倉庫暫時沒放零件時，地址甚至沒有地方記。<span class="ref">[2]</span></p>
+      </div>
+      <div class="fig">
+        <table class="mini">
+          <caption>庫存</caption>
+          <tr><th>零件</th><th>倉庫</th><th>數量</th><th>倉庫地址</th></tr>
+          <tr><td>P1</td><td>W1</td><td>50</td><td class="dup">中山路 8 號</td></tr>
+          <tr><td>P2</td><td>W1</td><td>30</td><td class="dup">中山路 8 號</td></tr>
+          <tr><td>P3</td><td>W1</td><td>20</td><td class="bad">中山路 2 號</td></tr>
+        </table>
+        <div class="note">同一個 W1 倉庫，出現兩個地址</div>
+      </div>
+    </section>
+
+    <section class="point">
+      <div class="text">
+        <div class="num">重點 2</div>
+        <h2><span class="hl">第一正規化，一格只放一個值</span></h2>
+        <p>欄位都是單純值的關聯，可以直接存成二維表格；如果一個欄位裡塞了一整組資料（例如員工的工作經歷、子女），就要把它拆成另一張表，Codd 把這個步驟稱為正規化。<span class="ref">[1]</span>拆出去的表要帶著原本的主鍵，例如「子女」表帶著員工編號，才知道是誰的子女。<span class="ref">[1]</span></p>
+      </div>
+      <div class="fig">
+        <div class="figrow">
+          <table class="mini">
+            <caption>員工（拆之前）</caption>
+            <tr><th>員工編號</th><th>子女</th></tr>
+            <tr><td>E1</td><td class="multi">小安、小禾</td></tr>
+          </table>
+          <div class="arrow"><b>→</b>拆表</div>
+          <table class="mini">
+            <caption>子女</caption>
+            <tr><th class="pk">員工編號</th><th class="pk">子女姓名</th></tr>
+            <tr><td class="pk">E1</td><td>小安</td></tr>
+            <tr><td class="pk">E1</td><td>小禾</td></tr>
+          </table>
+        </div>
+        <div class="note">有底色的是主鍵；員工編號跟著拆出去</div>
+      </div>
+    </section>
+
+    <section class="point">
+      <div class="text">
+        <div class="num">重點 3</div>
+        <h2><span class="hl">第二、第三正規化，只跟「鍵」有關</span></h2>
+        <p>非鍵欄位必須描述「鍵、整個鍵，而且只有鍵」。<span class="ref">[2]</span>倉庫地址只跟複合鍵（零件, 倉庫）中的倉庫有關，違反第二正規化；部門所在地跟著部門而不是員工，違反第三正規化，解法都是拆成兩張表。<span class="ref">[2]</span></p>
+      </div>
+      <div class="fig">
+        <div class="split">
+          <div class="nf">2NF</div>
+          <div class="schema"><u>零件</u>, <u>倉庫</u>, 數量, <s>倉庫地址</s></div>
+          <div class="to">→</div>
+          <div class="schema"><u>零件</u>, <u>倉庫</u>, 數量</div>
+          <div class="schema"><u>倉庫</u>, 倉庫地址</div>
+        </div>
+        <div class="split">
+          <div class="nf">3NF</div>
+          <div class="schema"><u>員工</u>, 部門, <s>所在地</s></div>
+          <div class="to">→</div>
+          <div class="schema"><u>員工</u>, 部門</div>
+          <div class="schema"><u>部門</u>, 所在地</div>
+        </div>
+        <div class="note">底線為鍵；紅色刪除線是放錯表的欄位</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="sources">
+    補充：正規化可能讓查詢變慢，效能需要時不一定要做到最高的正規化。[2]　表格內的資料為示意。<br>
+    [1] Codd, E. F. (1970). A relational model of data for large shared data banks. <i>Communications of the ACM, 13</i>(6), 377–387. https://doi.org/10.1145/362384.362685<br>
+    [2] Kent, W. (1983). A simple guide to five normal forms in relational database theory. <i>Communications of the ACM, 26</i>(2), 120–125. https://doi.org/10.1145/358024.358054
+  </div>
+</div>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>主鍵與外鍵（16x9）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&display=swap">
+<style>
+/* ===== 單張圖卡專案：第 ② 階段共用排版（純內容與排版，無美化） ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: #ddd; }
+body { display: flex; justify-content: center; padding: 24px 0; }
+
+:root {
+  --ink: #1F2A44;      /* 文字 */
+  --muted: #5B6478;    /* 次要文字 */
+  --line: #C9CDD6;     /* 線條 */
+  --accent: #2F6FB5;   /* 圖表標示色（主鍵／外鍵） */
+  --ok: #2E7D4F;
+  --bad: #B23A3A;
+  --title-font: 'Huninn', 'Noto Sans TC', sans-serif;
+  --body-font: 'Iansui', 'Noto Sans TC', sans-serif;
+}
+
+/* 畫布：三種尺寸，四邊留白 */
+.card { background: #fff; color: var(--ink); display: flex; flex-direction: column; overflow: hidden; }
+.size-a4   .card { width: 794px;  height: 1123px; padding: 60px 64px 48px; font-size: 15px; }
+.size-16x9 .card { width: 1920px; height: 1080px; padding: 80px 110px 64px; font-size: 24px; }
+.size-9x16 .card { width: 1080px; height: 1920px; padding: 96px 90px 80px; font-size: 24px; }
+
+/* 標頭：上方小字領域、下一行大字主題 */
+.domain { font-family: var(--title-font); font-size: 1.15em; color: var(--muted); letter-spacing: .08em; }
+.title  { font-family: var(--title-font); font-size: 3.2em; line-height: 1.15; margin-top: .15em; }
+.subtitle { font-family: var(--body-font); font-size: 1.15em; color: var(--muted); margin-top: .4em; }
+
+/* 三個重點 */
+.points { flex: 1; display: flex; gap: 1.6em; margin-top: 1.8em; min-height: 0; }
+.size-a4 .points, .size-9x16 .points { flex-direction: column; }
+.point { flex: 1; display: flex; gap: 1.2em; border-top: 2px solid var(--line); padding-top: 1em; min-height: 0; }
+.size-16x9 .point { flex-direction: column; }
+.size-9x16 .point { flex-direction: column; gap: .8em; }
+.point .text { flex: 1.1; }
+.point .fig  { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.size-16x9 .point .fig { justify-content: flex-start; }
+.num { font-family: var(--title-font); color: var(--accent); font-size: 1em; }
+.point h2 { font-family: var(--title-font); font-size: 1.55em; margin: .1em 0 .4em; font-weight: 400; }
+.point p  { font-family: var(--body-font); font-size: 1.05em; line-height: 1.7; }
+.ref { font-size: .7em; vertical-align: super; color: var(--muted); }
+
+/* 說明用圖表：迷你資料表 */
+.mini { border-collapse: collapse; font-family: var(--body-font); font-size: .85em; background: #fff; }
+.mini caption { font-family: var(--title-font); text-align: left; padding-bottom: .25em; font-size: .95em; }
+.mini th, .mini td { border: 1px solid var(--line); padding: .25em .6em; text-align: center; }
+.mini th { background: #F2F3F6; font-weight: 400; }
+.mini .pk { background: #E3EDF8; color: var(--accent); font-weight: 700; }
+.mini .fk { background: #E3EDF8; color: var(--accent); font-weight: 700; }
+.tag { display: inline-block; font-family: var(--title-font); font-size: .72em; color: #fff; background: var(--accent); border-radius: .3em; padding: 0 .35em; margin-left: .25em; }
+.figrow { display: flex; align-items: center; gap: .6em; }
+.arrow { font-family: var(--title-font); color: var(--accent); font-size: .85em; text-align: center; line-height: 1.2; }
+.arrow b { font-size: 1.6em; display: block; }
+.note { font-family: var(--body-font); font-size: .72em; color: var(--muted); margin-top: .4em; text-align: center; }
+
+/* 參照完整性：新增被拒、刪除選項 */
+.insert { font-family: var(--body-font); font-size: .85em; border: 1.5px dashed var(--bad); color: var(--bad); padding: .3em .7em; border-radius: .4em; }
+.insert b { font-family: var(--title-font); font-weight: 400; }
+.chips { display: flex; gap: .4em; margin-top: .6em; flex-wrap: wrap; justify-content: center; }
+.chip { font-family: var(--body-font); font-size: .78em; border: 1px solid var(--line); border-radius: .4em; padding: .2em .5em; text-align: center; line-height: 1.3; }
+.chip code { font-family: Consolas, monospace; color: var(--accent); display: block; font-size: .95em; }
+
+/* 出處 */
+.sources { font-family: var(--body-font); font-size: .68em; color: var(--muted); line-height: 1.5; border-top: 1px solid var(--line); padding-top: .7em; margin-top: 1.2em; }
+.sources i { font-style: italic; }
+.size-16x9 .sources { font-size: .6em; }
+
+/* 修正：9:16 不壓縮重點區塊，改為依內容高度排列 */
+.size-9x16 .points { justify-content: space-between; gap: 1em; }
+.size-9x16 .point { flex: none; }
+.arrow { white-space: nowrap; }
+
+/* ===== 其他用途：系列封面（16:9）與手機海報（9:16） ===== */
+.cover, .poster { justify-content: center; }
+.cover .kicker, .poster .kicker { font-family: var(--title-font); font-size: 1.1em; color: var(--muted); letter-spacing: .1em; }
+.cover .big { font-family: var(--title-font); font-size: 5.2em; line-height: 1.1; margin: .15em 0 .2em; }
+.cover .lead { font-family: var(--body-font); font-size: 1.35em; color: var(--muted); max-width: 22em; line-height: 1.6; }
+.cover .badge { display: inline-block; margin-top: 1.6em; font-family: var(--title-font); font-size: 1.05em; padding: .5em 1.1em; border-radius: .6em; background: #fff; }
+.cover .foot, .poster .foot { margin-top: auto; font-family: var(--body-font); font-size: .7em; color: var(--muted); }
+
+.poster { justify-content: flex-start; }
+.poster .slogan { font-family: var(--title-font); font-size: 3.4em; line-height: 1.25; margin-top: .4em; }
+.poster .stage { flex: 1; }
+.poster .explain { background: #fff; border-radius: .8em; padding: 1em 1.2em; font-family: var(--body-font); font-size: 1.05em; line-height: 1.7; }
+.poster .explain b { font-family: var(--title-font); font-weight: 400; }
+
+</style></head>
+<body class="size-16x9">
+<div class="card">
+  <div class="domain">資料庫原理</div>
+  <h1 class="title">主鍵與外鍵</h1>
+  <div class="subtitle">資料表靠什麼認出每一筆資料，又靠什麼連在一起？</div>
+
+  <div class="points">
+    <section class="point">
+      <div class="text">
+        <div class="num">重點 1</div>
+        <h2>主鍵，認出每一筆資料</h2>
+        <p>主鍵是一個欄位或一組欄位，它的值可以唯一識別資料表中的每一列。<span class="ref">[1]</span>因此主鍵的值必須不重複，也不能是空值（NULL）；一張資料表最多只能有一個主鍵。<span class="ref">[2]</span></p>
+      </div>
+      <div class="fig">
+        <table class="mini">
+          <caption>商品 products</caption>
+          <tr><th class="pk">product_no<span class="tag">主鍵</span></th><th>name</th><th>price</th></tr>
+          <tr><td class="pk">1</td><td>鉛筆</td><td>10</td></tr>
+          <tr><td class="pk">2</td><td>橡皮擦</td><td>15</td></tr>
+          <tr><td class="pk">3</td><td>筆記本</td><td>40</td></tr>
+        </table>
+        <div class="note">主鍵欄：不重複、不可空白</div>
+      </div>
+    </section>
+
+    <section class="point">
+      <div class="text">
+        <div class="num">重點 2</div>
+        <h2>外鍵，把兩張表連起來</h2>
+        <p>外鍵是一張表裡的欄位，它的值必須是另一張表主鍵的值。<span class="ref">[1]</span>例如「訂單」表的商品編號，必須是「商品」表中真的存在的商品編號。<span class="ref">[2]</span>外鍵也可以參照自己這張表。<span class="ref">[1]</span></p>
+      </div>
+      <div class="fig">
+        <div class="figrow">
+          <table class="mini">
+            <caption>訂單 orders</caption>
+            <tr><th>order_id</th><th class="fk">product_no<span class="tag">外鍵</span></th></tr>
+            <tr><td>101</td><td class="fk">2</td></tr>
+            <tr><td>102</td><td class="fk">3</td></tr>
+          </table>
+          <div class="arrow"><b>→</b>參照</div>
+          <table class="mini">
+            <caption>商品 products</caption>
+            <tr><th class="pk">product_no<span class="tag">主鍵</span></th></tr>
+            <tr><td class="pk">1</td></tr>
+            <tr><td class="pk">2</td></tr>
+            <tr><td class="pk">3</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="point">
+      <div class="text">
+        <div class="num">重點 3</div>
+        <h2>參照完整性，關係不能斷線</h2>
+        <p>外鍵限制維持了兩張相關資料表之間的「參照完整性」。<span class="ref">[2]</span>所以不能新增一筆指向不存在商品的訂單；被參照的資料要刪除時，可以設定成禁止刪除（RESTRICT）、連帶刪除（CASCADE）或把外鍵設為空值（SET NULL）。<span class="ref">[2]</span></p>
+      </div>
+      <div class="fig">
+        <div class="insert">新增訂單 product_no = 9 <b>✕ 拒絕</b><br>商品表裡沒有 9 號商品</div>
+        <div class="chips">
+          <div class="chip"><code>RESTRICT</code>禁止刪除</div>
+          <div class="chip"><code>CASCADE</code>連帶刪除</div>
+          <div class="chip"><code>SET NULL</code>改為空值</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="sources">
+    表格內的資料為示意。<br>
+    [1] Codd, E. F. (1970). A relational model of data for large shared data banks. <i>Communications of the ACM, 13</i>(6), 377–387. https://doi.org/10.1145/362384.362685<br>
+    [2] PostgreSQL Global Development Group. (n.d.). 5.5. Constraints. In <i>PostgreSQL 19 documentation</i>. Retrieved December 5, 2026, from https://www.postgresql.org/docs/current/ddl-constraints.html
+  </div>
+</div>
+
+</body></html>

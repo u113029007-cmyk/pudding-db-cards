@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>ERD、RM、DB的差別（16x9）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&display=swap">
+<style>
+/* ===== 單張圖卡專案：第 ② 階段共用排版（純內容與排版，無美化） ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: #ddd; }
+body { display: flex; justify-content: center; padding: 24px 0; }
+
+:root {
+  --ink: #1F2A44;      /* 文字 */
+  --muted: #5B6478;    /* 次要文字 */
+  --line: #C9CDD6;     /* 線條 */
+  --accent: #2F6FB5;   /* 圖表標示色（主鍵／外鍵） */
+  --ok: #2E7D4F;
+  --bad: #B23A3A;
+  --title-font: 'Huninn', 'Noto Sans TC', sans-serif;
+  --body-font: 'Iansui', 'Noto Sans TC', sans-serif;
+}
+
+/* 畫布：三種尺寸，四邊留白 */
+.card { background: #fff; color: var(--ink); display: flex; flex-direction: column; overflow: hidden; }
+.size-a4   .card { width: 794px;  height: 1123px; padding: 60px 64px 48px; font-size: 15px; }
+.size-16x9 .card { width: 1920px; height: 1080px; padding: 80px 110px 64px; font-size: 24px; }
+.size-9x16 .card { width: 1080px; height: 1920px; padding: 96px 90px 80px; font-size: 24px; }
+
+/* 標頭：上方小字領域、下一行大字主題 */
+.domain { font-family: var(--title-font); font-size: 1.15em; color: var(--muted); letter-spacing: .08em; }
+.title  { font-family: var(--title-font); font-size: 3.2em; line-height: 1.15; margin-top: .15em; }
+.subtitle { font-family: var(--body-font); font-size: 1.15em; color: var(--muted); margin-top: .4em; }
+
+/* 三個重點 */
+.points { flex: 1; display: flex; gap: 1.6em; margin-top: 1.8em; min-height: 0; }
+.size-a4 .points, .size-9x16 .points { flex-direction: column; }
+.point { flex: 1; display: flex; gap: 1.2em; border-top: 2px solid var(--line); padding-top: 1em; min-height: 0; }
+.size-16x9 .point { flex-direction: column; }
+.size-9x16 .point { flex-direction: column; gap: .8em; }
+.point .text { flex: 1.1; }
+.point .fig  { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.size-16x9 .point .fig { justify-content: flex-start; }
+.num { font-family: var(--title-font); color: var(--accent); font-size: 1em; }
+.point h2 { font-family: var(--title-font); font-size: 1.55em; margin: .1em 0 .4em; font-weight: 400; }
+.point p  { font-family: var(--body-font); font-size: 1.05em; line-height: 1.7; }
+.ref { font-size: .7em; vertical-align: super; color: var(--muted); }
+
+/* 說明用圖表：迷你資料表 */
+.mini { border-collapse: collapse; font-family: var(--body-font); font-size: .85em; background: #fff; }
+.mini caption { font-family: var(--title-font); text-align: left; padding-bottom: .25em; font-size: .95em; }
+.mini th, .mini td { border: 1px solid var(--line); padding: .25em .6em; text-align: center; }
+.mini th { background: #F2F3F6; font-weight: 400; }
+.mini .pk { background: #E3EDF8; color: var(--accent); font-weight: 700; }
+.mini .fk { background: #E3EDF8; color: var(--accent); font-weight: 700; }
+.tag { display: inline-block; font-family: var(--title-font); font-size: .72em; color: #fff; background: var(--accent); border-radius: .3em; padding: 0 .35em; margin-left: .25em; }
+.figrow { display: flex; align-items: center; gap: .6em; }
+.arrow { font-family: var(--title-font); color: var(--accent); font-size: .85em; text-align: center; line-height: 1.2; }
+.arrow b { font-size: 1.6em; display: block; }
+.note { font-family: var(--body-font); font-size: .72em; color: var(--muted); margin-top: .4em; text-align: center; }
+
+/* 參照完整性：新增被拒、刪除選項 */
+.insert { font-family: var(--body-font); font-size: .85em; border: 1.5px dashed var(--bad); color: var(--bad); padding: .3em .7em; border-radius: .4em; }
+.insert b { font-family: var(--title-font); font-weight: 400; }
+.chips { display: flex; gap: .4em; margin-top: .6em; flex-wrap: wrap; justify-content: center; }
+.chip { font-family: var(--body-font); font-size: .78em; border: 1px solid var(--line); border-radius: .4em; padding: .2em .5em; text-align: center; line-height: 1.3; }
+.chip code { font-family: Consolas, monospace; color: var(--accent); display: block; font-size: .95em; }
+
+/* 出處 */
+.sources { font-family: var(--body-font); font-size: .68em; color: var(--muted); line-height: 1.5; border-top: 1px solid var(--line); padding-top: .7em; margin-top: 1.2em; }
+.sources i { font-style: italic; }
+.size-16x9 .sources { font-size: .6em; }
+
+/* 修正：9:16 不壓縮重點區塊，改為依內容高度排列 */
+.size-9x16 .points { justify-content: space-between; gap: 1em; }
+.size-9x16 .point { flex: none; }
+.arrow { white-space: nowrap; }
+
+/* ===== 其他用途：系列封面（16:9）與手機海報（9:16） ===== */
+.cover, .poster { justify-content: center; }
+.cover .kicker, .poster .kicker { font-family: var(--title-font); font-size: 1.1em; color: var(--muted); letter-spacing: .1em; }
+.cover .big { font-family: var(--title-font); font-size: 5.2em; line-height: 1.1; margin: .15em 0 .2em; }
+.cover .lead { font-family: var(--body-font); font-size: 1.35em; color: var(--muted); max-width: 26em; line-height: 1.6; }
+.cover .badge { display: inline-block; margin-top: 1.6em; font-family: var(--title-font); font-size: 1.05em; padding: .5em 1.1em; border-radius: .6em; background: #fff; }
+.cover .foot, .poster .foot { margin-top: auto; font-family: var(--body-font); font-size: .7em; color: var(--muted); }
+
+.poster { justify-content: flex-start; }
+.poster .slogan { font-family: var(--title-font); font-size: 3.4em; line-height: 1.25; margin-top: .4em; }
+.poster .stage { flex: 1; }
+.poster .explain { background: #fff; border-radius: .8em; padding: 1em 1.2em; font-family: var(--body-font); font-size: 1.05em; line-height: 1.7; }
+.poster .explain b { font-family: var(--title-font); font-weight: 400; }
+
+/* ===== 004 專用（.t004）：ERD 小圖、綱要圖、資料庫狀態 ===== */
+.t004 .erd { display: flex; align-items: center; font-family: var(--title-font); font-size: .82em; }
+.t004 .erd .ent { background: #E3EDF8; color: var(--ink); padding: .45em .7em; text-align: center; line-height: 1.2; white-space: nowrap; }
+.t004 .erd .ent small { display: block; font-family: var(--body-font); font-size: .75em; color: var(--muted); }
+.t004 .erd .ln { width: 1.1em; height: 2px; background: var(--ink); flex: none; }
+.t004 .erd .rel { width: 6.6em; height: 3.4em; flex: none; display: flex; align-items: center; justify-content: center; background: #F2F3F6; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.t004 .erd .rel span { font-size: .85em; }
+.t004 .sdg { display: grid; grid-template-columns: auto repeat(5, auto); align-items: center; column-gap: .25em; row-gap: .15em; font-family: var(--body-font); font-size: .8em; }
+.t004 .sdg .rn { font-family: var(--title-font); padding-right: .3em; text-align: right; }
+.t004 .sdg .rn.r2 { grid-column: 1 / span 3; grid-row: 3; }
+.t004 .sdg .at { border: 1px solid var(--line); background: #fff; padding: .2em .45em; text-align: center; white-space: nowrap; }
+.t004 .sdg .at.more { border-style: dashed; color: var(--muted); }
+.t004 .sdg .pkc { text-decoration: underline; text-underline-offset: .2em; }
+.t004 .sdg .fkc { background: #E3EDF8; color: var(--accent); }
+.t004 .sdg .r2c3 { grid-column: 4; grid-row: 3; }
+.t004 .sdg .r2c3 + .at { grid-column: 5; grid-row: 3; }
+.t004 .sdg .r2c3 + .at + .at { grid-column: 6; grid-row: 3; }
+.t004 .sdg .down { grid-column: 4; grid-row: 2; text-align: center; color: var(--accent); line-height: 1; }
+.t004 .sdg .down b { font-size: 1.3em; }
+.t004 .mini .newrow td { background: #EAF4EE; color: var(--ok); }
+.t004 .dbset { font-family: var(--title-font); font-size: .78em; margin-top: .5em; text-align: center; }
+.t004 .ref { white-space: nowrap; }
+
+</style></head>
+<body class="size-16x9">
+<div class="card t004">
+  <div class="domain">資料庫原理</div>
+  <h1 class="title">ERD、RM、DB 的差別</h1>
+  <div class="subtitle">先畫關係、再定表格、最後才存資料，三樣東西分別在哪一步？</div>
+
+  <div class="points">
+    <section class="point">
+      <div class="text">
+        <div class="num">重點 1</div>
+        <h2><span class="hl">ERD，畫出實體和關係</span></h2>
+        <p>實體關係模型把現實世界看成一個個「實體」，以及實體之間的「關係」。<span class="ref">[1]</span>ERD（實體關係圖）就是這個模型的畫法：實體集合畫成長方形，關係集合畫成菱形。<span class="ref">[3]</span>它用在資料庫設計的概念設計階段，這時還不談表格怎麼存。<span class="ref">[2][3]</span></p>
+      </div>
+      <div class="fig">
+        <div class="erd">
+          <div class="ent">instructor<small>教師</small></div>
+          <div class="ln"></div>
+          <div class="rel"><span>inst_dept</span></div>
+          <div class="ln"></div>
+          <div class="ent">department<small>系所</small></div>
+        </div>
+        <div class="note">長方形是實體集合，菱形是關係集合（例子取自 [3]）</div>
+      </div>
+    </section>
+
+    <section class="point">
+      <div class="text">
+        <div class="num">重點 2</div>
+        <h2><span class="hl">RM，定出每張表的結構</span></h2>
+        <p>關聯綱要的寫法是「表名(欄位1, 欄位2, …)」；把整個資料庫的關聯綱要畫在一起，主鍵加底線，外鍵用箭頭連到它參照的表。<span class="ref">[2][3]</span>ERD 轉成關聯綱要有固定步驟：每個實體變成一張表，一對多在「多」那一端加外鍵，多對多另外開一張表。<span class="ref">[2]</span></p>
+      </div>
+      <div class="fig">
+        <div class="sdg">
+          <div class="rn">instructor</div>
+          <div class="at pkc">ID</div><div class="at">name</div><div class="at fkc">dept_name</div><div class="at">salary</div>
+          <div class="down"><b>↓</b></div>
+          <div class="rn r2">department</div>
+          <div class="at pkc r2c3">dept_name</div><div class="at">building</div><div class="at more">…</div>
+        </div>
+        <div class="note">底線為主鍵；箭頭從外鍵指向它參照的表</div>
+      </div>
+    </section>
+
+    <section class="point">
+      <div class="text">
+        <div class="num">重點 3</div>
+        <h2><span class="hl">DB，真正存進去的資料</span></h2>
+        <p>資料庫綱要描述結構、資料型態和限制，很少變動；資料庫狀態（又稱實例）是某個時間點實際存著的資料，每次更新都會改變。<span class="ref">[2]</span>在關聯模型裡，資料庫狀態就是每個關聯綱要各自存著的那組資料列合在一起，課本把它記作 DB。<span class="ref">[2]</span></p>
+      </div>
+      <div class="fig">
+        <table class="mini">
+          <caption>instructor 某個時間點的資料</caption>
+          <tr><th class="pk">ID</th><th>name</th><th>dept_name</th><th>salary</th></tr>
+          <tr><td class="pk">101</td><td>陳老師</td><td>資管</td><td>60000</td></tr>
+          <tr><td class="pk">102</td><td>林老師</td><td>醫管</td><td>58000</td></tr>
+          <tr class="newrow"><td class="pk">103</td><td>黃老師</td><td>資管</td><td>55000</td></tr>
+        </table>
+        <div class="note">新增一列，綱要不變，狀態就變了</div>
+        <div class="dbset">DB ＝ { instructor 的資料列, department 的資料列, … }</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="sources">
+    表格內的資料為示意。<br>
+    [1] Chen, P. P.-S. (1976). The entity-relationship model: Toward a unified view of data. <i>ACM Transactions on Database Systems, 1</i>(1), 9–36. https://doi.org/10.1145/320434.320440<br>
+    [2] Elmasri, R., &amp; Navathe, S. B. (2016). <i>Fundamentals of database systems</i> (7th ed.). Pearson.<br>
+    [3] Silberschatz, A., Korth, H. F., &amp; Sudarshan, S. (2020). <i>Database system concepts</i> (7th ed.). McGraw-Hill Education.
+  </div>
+</div>
+
+</body></html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>布丁的資料庫原理圖卡｜作品集</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&display=swap">
+<style>
+  :root { --paper:#EFE4CF; --ink:#1F2A44; --muted:#4A4232; --sheet:#FFFDF8; --shadow:rgba(140,110,60,.22); }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:'Iansui','Noto Sans TC',sans-serif;
+    background-image: radial-gradient(circle at 13% 27%, rgba(90,70,40,.3) 0 1.2px, transparent 1.6px),
+      radial-gradient(circle at 71% 63%, rgba(90,70,40,.25) 0 1px, transparent 1.4px);
+    background-size:173px 151px, 211px 197px; }
+  main { max-width:1180px; margin:0 auto; padding:56px 28px 80px; }
+  .kicker { font-family:'Huninn'; color:var(--muted); letter-spacing:.08em; }
+  h1 { font-family:'Huninn'; font-size:44px; margin:.15em 0 .1em; }
+  h1::after { content:""; display:block; width:84px; height:6px; border-radius:9px; background:#C95C44; margin-top:10px; }
+  .lead { color:var(--muted); margin:14px 0 40px; }
+  .topic { background:var(--sheet); border-radius:18px; padding:26px 28px 28px; margin:0 0 34px; box-shadow:6px 6px 0 var(--shadow); position:relative; }
+  .topic::before { content:""; position:absolute; top:-10px; left:34px; width:92px; height:20px; background:var(--c); opacity:.35; transform:rotate(-4deg); }
+  .topic header { display:flex; align-items:center; gap:12px; }
+  .num { font-family:'Huninn'; background:var(--c); color:#fff; border-radius:999px; padding:2px 14px; }
+  .topic h2 { font-family:'Huninn'; font-weight:400; font-size:28px; margin:0; }
+  .sub { color:var(--muted); margin:8px 0 18px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(190px, 1fr)); gap:18px; align-items:start; }
+  .item { margin:0; }
+  .item img { width:100%; display:block; border-radius:8px; box-shadow:3px 3px 0 var(--shadow); transition:transform .15s; }
+  .item a:hover img { transform:translateY(-3px); }
+  figcaption { display:flex; gap:8px; align-items:baseline; margin-top:8px; font-size:15px; }
+  figcaption b { font-family:'Huninn'; font-weight:400; }
+  figcaption span { color:var(--muted); font-size:13px; }
+  .note { font-size:13px; line-height:1.55; color:#7A3E2E; background:#F6E3DA; border-radius:8px; padding:8px 10px; margin:8px 0 0; }
+  footer { color:var(--muted); font-size:13px; text-align:center; margin-top:40px; }
+  #box { position:fixed; inset:0; background:rgba(31,42,68,.82); display:none; align-items:center; justify-content:center; padding:24px; cursor:zoom-out; z-index:9; }
+  #box img { max-width:100%; max-height:100%; border-radius:6px; }
+</style></head>
+<body><main>
+  <div class="kicker">資料庫原理．教學圖卡系列</div>
+  <h1>布丁的資料庫原理圖卡｜作品集</h1>
+  <p class="lead">同一個 Agent 依固定風格產生的全部作品。每個主題 5 張：學習圖卡 A4、16:9、9:16，主題封面，手機海報。點圖可放大。</p>
+  
+  <section class="topic" style="--c:#C95C44">
+    <header><span class="num">000</span><h2>資料庫原理圖卡系列</h2></header>
+    
+    <div class="grid">
+      <figure class="item">
+        <a href="png/000-資料庫原理圖卡系列-封面-16x9.png" data-full="png/000-資料庫原理圖卡系列-封面-16x9.png"><img src="png/thumbs/000-資料庫原理圖卡系列-封面-16x9.jpg" alt="000-資料庫原理圖卡系列-封面-16x9" loading="lazy"></a>
+        <figcaption><b>系列封面</b><span>16:9</span></figcaption>
+        <p class="note">早期的系列封面，之後改為每個主題各自一張主題封面。</p>
+      </figure>
+    </div>
+  </section>
+  <section class="topic" style="--c:#C48A10">
+    <header><span class="num">001</span><h2>主鍵與外鍵</h2></header>
+    <p class="sub">資料表靠什麼認出每一筆資料，又靠什麼連在一起？</p>
+    <div class="grid">
+      <figure class="item">
+        <a href="png/001-主鍵與外鍵-a4.png" data-full="png/001-主鍵與外鍵-a4.png"><img src="png/thumbs/001-主鍵與外鍵-a4.jpg" alt="001-主鍵與外鍵-a4" loading="lazy"></a>
+        <figcaption><b>學習圖卡</b><span>A4</span></figcaption>
+        
+      </figure>
+      <figure class="item">
+        <a href="png/001-主鍵與外鍵-16x9.png" data-full="png/001-主鍵與外鍵-16x9.png"><img src="png/thumbs/001-主鍵與外鍵-16x9.jpg" alt="001-主鍵與外鍵-16x9" loading="lazy"></a>
+        <figcaption><b>學習圖卡</b><span>16:9</span></figcaption>
+        
+      </figure>
+      <figure class="item">
+        <a href="png/001-主鍵與外鍵-9x16.png" data-full="png/001-主鍵與外鍵-9x16.png"><img src="png/thumbs/001-主鍵與外鍵-9x16.jpg" alt="001-主鍵與外鍵-9x16" loading="lazy"></a>
+        <figcaption><b>學習圖卡</b><span>9:16</span></figcaption>
+        
+      </figure>
+      <figure class="item">
+        <a href="png/001-主鍵與外鍵-封面-16x9.png" data-full="png/001-主鍵與外鍵-封面-16x9.png"><img src="png/thumbs/001-主鍵與外鍵-封面-16x9.jpg" alt="001-主鍵與外鍵-封面-16x9" loading="lazy"></a>
+        <figcaption><b>主題封面</b><span>16:9</span></figcaption>
+        
+      </figure>
+      <figure class="item">
+        <a href="png/001-主鍵與外鍵-海報-9x16.png" data-full="png/001-主鍵與外鍵-海報-9x16.png"><img src="png/thumbs/001-主鍵與外鍵-海報-9x16.jpg" alt="001-主鍵與外鍵-海報-9x16" loading="lazy"></a>
+        <figcaption><b>手機海報</b><span>9:16</span></figcaption>
+        
+      </figure>
+    </div>
+  </section>
+  <section class="topic" style="--c:#8A5A7A">
+    <header><span class="num">002</span><h2>正規化</h2></header>
+    <p class="sub">同一件事只記一次，資料表要怎麼拆才不會互相矛盾？</p>
+    <div class="grid">
+      <figure class="item">
+        <a href="png/002-正規化-a4.png" data-full="png/002-正規化-a4.png"><img src="png/thumbs/002-正規化-a4.jpg" alt="002-正規化-a4" loading="lazy"></a>
+        <figcaption><b>學習圖卡</b><span>A4</span></figcaption>
+        
+      </figure>
+      <figure class="item">
+        <a href="png/002-正規化-16x9.png" data-full="png/002-正規化-16x9.png"><img src="png/thumbs/002-正規化-16x9.jpg" alt="002-正規化-16x9" loading="lazy"></a>
+        <figcaption><b>學習圖卡</b><span>16:9</span></figcaption>
+        
+      </figure>
+      <figure class="item">
+        <a href="png/002-正規化-9x16.png" data-full="png/002-正規化-9x16.png"><img src="png/thumbs/002-正規化-9x16.jpg" alt="002-正規化-9x16" loading="lazy"></a>
+        <figcaption><b>學習圖卡</b><span>9:16</span></figcaption>
+        
+      </figure>
+      <figure class="item">
+        <a href="png/002-正規化-封面-16x9.png" data-full="png/002-正規化-封面-16x9.png"><img src="png/thumbs/002-正規化-封面-16x9.jpg" alt="002-正規化-封面-16x9" loading="lazy"></a>
+        <figcaption><b>主題封面</b><span>16:9</span></figcaption>
+        <p class="note">此封面產生於規則修正前（當時規則只寫「系列封面」），保留作為修正前的對照。規則改為「主題封面」後，004 的封面即依新格式產出。</p>
+      </figure>
+      <figure class="item">
+        <a href="png/002-正規化-海報-9x16.png" data-full="png/002-正規化-海報-9x16.png"><img src="png/thumbs/002-正規化-海報-9x16.jpg" alt="002-正規化-海報-9x16" loading="lazy"></a>
+        <figcaption><b>手機海報</b><span>9:16</span></figcaption>
+        
+      </figure>
+    </div>
+  </section>
+  <section class="topic" style="--c:#3E7C8C">
+    <header><span class="num">003</span><h2>MySQL 與 MariaDB</h2></header>
+    <p class="sub">MySQL 是語言還是軟體？它和 MariaDB 又差在哪裡？</p>
+    <div class="grid">
+      <figure class="item">
+        <a href="png/003-MySQL與MariaDB-a4.png" data-full="png/003-MySQL與MariaDB-a4.png"><img src="png/thumbs/003-MySQL與MariaDB-a4.jpg" alt="003-MySQL與MariaDB-a4" loading="lazy"></a>
+        <figcaption><b>學習圖卡</b><span>A4</span></figcaption>
+        
+      </figure>
+      <figure class="item">
+        <a href="png/003-MySQL與MariaDB-16x9.png" data-full="png/003-MySQL與MariaDB-16x9.png"><img src="png/thumbs/003-MySQL與MariaDB-16x9.jpg" alt="003-MySQL與MariaDB-16x9" loading="lazy"></a>
+        <figcaption><b>學習圖卡</b><span>16:9</span></figcaption>
+        
+      </figure>
+      <figure class="item">
+        <a href="png/003-MySQL與MariaDB-9x16.png" data-full="png/003-MySQL與MariaDB-9x16.png"><img src="png/thumbs/003-MySQL與MariaDB-9x16.jpg" alt="003-MySQL與MariaDB-9x16" loading="lazy"></a>
+        <figcaption><b>學習圖卡</b><span>9:16</span></figcaption>
+        
+      </figure>
+      <figure class="item">
+        <a href="png/003-MySQL與MariaDB-封面-16x9.png" data-full="png/003-MySQL與MariaDB-封面-16x9.png"><img src="png/thumbs/003-MySQL與MariaDB-封面-16x9.jpg" alt="003-MySQL與MariaDB-封面-16x9" loading="lazy"></a>
+        <figcaption><b>主題封面</b><span>16:9</span></figcaption>
+        <p class="note">此封面產生於規則修正前（當時規則只寫「系列封面」），保留作為修正前的對照。規則改為「主題封面」後，004 的封面即依新格式產出。</p>
+      </figure>
+      <figure class="item">
+        <a href="png/003-MySQL與MariaDB-海報-9x16.png" data-full="png/003-MySQL與MariaDB-海報-9x16.png"><img src="png/thumbs/003-MySQL與MariaDB-海報-9x16.jpg" alt="003-MySQL與MariaDB-海報-9x16" loading="lazy"></a>
+        <figcaption><b>手機海報</b><span>9:16</span></figcaption>
+        
+      </figure>
+    </div>
+  </section>
+  <section class="topic" style="--c:#4F7CA8">
+    <header><span class="num">004</span><h2>ERD、RM、DB 的差別</h2></header>
+    <p class="sub">先畫關係、再定表格、最後才存資料，三樣東西分別在哪一步？</p>
+    <div class="grid">
+      <figure class="item">
+        <a href="png/004-ERD、RM、DB的差別-a4.png" data-full="png/004-ERD、RM、DB的差別-a4.png"><img src="png/thumbs/004-ERD、RM、DB的差別-a4.jpg" alt="004-ERD、RM、DB的差別-a4" loading="lazy"></a>
+        <figcaption><b>學習圖卡</b><span>A4</span></figcaption>
+        
+      </figure>
+      <figure class="item">
+        <a href="png/004-ERD、RM、DB的差別-16x9.png" data-full="png/004-ERD、RM、DB的差別-16x9.png"><img src="png/thumbs/004-ERD、RM、DB的差別-16x9.jpg" alt="004-ERD、RM、DB的差別-16x9" loading="lazy"></a>
+        <figcaption><b>學習圖卡</b><span>16:9</span></figcaption>
+        
+      </figure>
+      <figure class="item">
+        <a href="png/004-ERD、RM、DB的差別-9x16.png" data-full="png/004-ERD、RM、DB的差別-9x16.png"><img src="png/thumbs/004-ERD、RM、DB的差別-9x16.jpg" alt="004-ERD、RM、DB的差別-9x16" loading="lazy"></a>
+        <figcaption><b>學習圖卡</b><span>9:16</span></figcaption>
+        
+      </figure>
+      <figure class="item">
+        <a href="png/004-ERD、RM、DB的差別-封面-16x9.png" data-full="png/004-ERD、RM、DB的差別-封面-16x9.png"><img src="png/thumbs/004-ERD、RM、DB的差別-封面-16x9.jpg" alt="004-ERD、RM、DB的差別-封面-16x9" loading="lazy"></a>
+        <figcaption><b>主題封面</b><span>16:9</span></figcaption>
+        
+      </figure>
+      <figure class="item">
+        <a href="png/004-ERD、RM、DB的差別-海報-9x16.png" data-full="png/004-ERD、RM、DB的差別-海報-9x16.png"><img src="png/thumbs/004-ERD、RM、DB的差別-海報-9x16.jpg" alt="004-ERD、RM、DB的差別-海報-9x16" loading="lazy"></a>
+        <figcaption><b>手機海報</b><span>9:16</span></figcaption>
+        
+      </figure>
+    </div>
+  </section>
+  <footer>圖卡由 Claude 依專案風格規則以 HTML／SVG 繪製後截圖產生。</footer>
+</main>
+<div id="box"><img alt=""></div>
+<script>
+  const box = document.getElementById('box'), big = box.querySelector('img');
+  document.querySelectorAll('a[data-full]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault(); big.src = a.dataset.full; box.style.display = 'flex'; }));
+  box.addEventListener('click', () => { box.style.display = 'none'; big.src = ''; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') box.click(); });
+</script>
+</body></html>
